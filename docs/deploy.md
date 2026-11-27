@@ -117,6 +117,15 @@ the deploy fixes a logging bug.
 - **429s.** A few `kalshi retry` warnings are normal, mostly during the hourly
   discovery. A constant stream means the pacing is too fast for Railway's
   shared egress IP: raise `min_request_interval_s` in `configs/logger.yaml`.
+- **Bucket errors.** Railway's bucket occasionally fails a single request (for
+  example HTTP 408 "RequestCanceled" on GetObject). `Storage.read_bytes` and
+  `read_parquet` retry up to 4 attempts with 1, 2, 4 s backoff (D-059), logging
+  `storage read retry #N`; a missing file is not retried, and writes are not
+  retried. A few retry lines are normal; a run that still fails after them points
+  to a bucket outage.
+- **Cron runs that fail.** A cron service is shown as Crashed, and Railway sends a
+  "deployment failed" notification, when one run exits with an error. The next
+  scheduled run still starts. Check that deployment's logs before redeploying.
 - **Cost.** `railway usage projects` after 48 hours, against the estimate below.
 
 ## Backups
