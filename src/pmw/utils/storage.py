@@ -15,13 +15,41 @@ Environment (all optional; with none set, storage is the local `data/` folder):
 
 from __future__ import annotations
 
+import logging
 import os
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 import pyarrow as pa
 import pyarrow.fs as pafs
 import pyarrow.parquet as pq
+
+log = logging.getLogger(__name__)
+
+# Reads are retried on transient bucket errors (an HTTP 408 "RequestCanceled" from
+# GetObject crashed a paper-ercot run on 2026-11-27). A missing file is not transient
+# and is raised at once. Writes are not retried here.
+READ_ATTEMPTS = 4
+READ_BACKOFF_S = 1.0
+
+
+def _retry_read[T](
+    fn: Callable[[], T], what: str, sleep: Callable[[float], None] = time.sleep
+) -> T:
+    for attempt in range(1, READ_ATTEMPTS + 1):
+        try:
+            return fn()
+        except FileNotFoundError:
+            raise
+        except OSError as exc:
+            if attempt == READ_ATTEMPTS:
+                raise
+            delay = READ_BACKOFF_S * 2 ** (attempt - 1)
+            log.warning("storage read retry #%d in %.0fs for %s: %s", attempt, delay, what, exc)
+            sleep(delay)
+    raise AssertionError("unreachable")
 
 
 @dataclass(frozen=True)
@@ -91,11 +119,14 @@ class Storage:
         return len(data)
 
     def read_bytes(self, rel: str) -> bytes:
-        with self.fs.open_input_stream(self._full(rel)) as src:
-            return bytes(src.read())
+        def once() -> bytes:
+            with self.fs.open_input_stream(self._full(rel)) as src:
+                return bytes(src.read())
+
+        return _retry_read(once, rel)
 
     def read_parquet(self, rel: str) -> pa.Table:
-        return pq.read_table(self._full(rel), filesystem=self.fs)
+        return _retry_read(lambda: pq.read_table(self._full(rel), filesystem=self.fs), rel)
 
     def exists(self, rel: str) -> bool:
         return bool(self.fs.get_file_info(self._full(rel)).type != pafs.FileType.NotFound)

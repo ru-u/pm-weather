@@ -515,3 +515,13 @@ moved by exactly $0.7147. That answers the open question in D-056: on this fill
 taker fees are therefore right. Maker fees are still unchecked. The position
 (1 contract) is held to settlement. No further real orders are covered by D-057
 beyond reruns of the same smoke test.
+
+**D-059. Bucket reads retry transient errors (2026-11-27).** The 13:55 CT
+`paper-ercot` run on 2026-11-27 crashed while syncing its inputs: one GetObject
+returned HTTP 408 ("RequestCanceled") and nothing retried it. The run stopped
+before any decision, so no paper fill was made or lost for that run, but that
+decision time is missing from the paper record. `Storage.read_bytes` and
+`read_parquet` now retry an `OSError` up to 4 attempts with 1, 2, 4 s backoff;
+a missing file is raised at once and writes are not retried. This is plumbing
+only: the frozen model, features and decision rule are unchanged, so it does not
+end P4-paper's sample under D-055. The missed run is not re-run off schedule.
