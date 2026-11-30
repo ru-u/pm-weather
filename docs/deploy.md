@@ -122,7 +122,12 @@ the deploy fixes a logging bug.
   `read_parquet` retry up to 4 attempts with 1, 2, 4 s backoff (D-059), logging
   `storage read retry #N`; a missing file is not retried, and writes are not
   retried. A few retry lines are normal; a run that still fails after them points
-  to a bucket outage.
+  to a bucket outage. The retries only reach a service after it is redeployed:
+  `ercot-live` kept its 2026-11-19 image until 2026-11-30, crashed once on the
+  same 408 (18:09 UTC, archives part only; the next run caught up), and was
+  redeployed from `main` at 19:10 UTC. After a change to shared code, redeploy
+  every service that uses it (`logger`, `daily-report`, `ercot-live`, and
+  `paper-ercot` through its `PMW_REV` pin).
 - **Cron runs that fail.** A cron service is shown as Crashed, and Railway sends a
   "deployment failed" notification, when one run exits with an error. The next
   scheduled run still starts. Check that deployment's logs before redeploying.
