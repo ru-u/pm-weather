@@ -19,6 +19,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | P4-paper implementation clarifications | 2026-11-17, before the first sample day | with P4-paper | `3c454c2f8f6c819c2e5c0e4bd9e3dfdf3cf78a990a7db0163386cf4dc0acb9f8` |
 | P4-paper implementation clarifications, part 2 | 2026-11-17, before the first sample day | with P4-paper | `b07fbb3155ca7e7d34328e4a58eafc96aa81c388dc1b8688f9221dccc4de0b2d` |
 | ERCOT pilot rules | 2026-12-01 21:50, before any pilot order and before any approval | reported weekly; ends 2027-01-31 | `5bc1bc9eb6047dfc6162841b5143f1912ce9dab9bbf7024b2f6361d24269cf66` |
+| ERCOT pilot rules, amendment 1 (smaller size; unused, D-061) | 2026-12-01, before any approval or order | not started | `491628f77b26efae55eadc81bdc8a4508ed8945f583396e00caeacac5fb80aa6` |
 | P5-paper (extra ERCOT paper arms) | 2026-12-01 21:50, before the arms were deployed | with P4-paper, on or after 2027-10-15 | `e7b0d8e5a9e3c31e0064c71bb0dd2ef02890c01374520340d8a85d498f1036ec` |
 | ERCOT v3 selection rule (D-060) | 2026-12-01, written before any fit; this hash was published after the run | 2026-12-01 (run once) | `6606cac61c936e208fbcae489fe1212741b55ac26703dfa1f6f15ffc996cc6f3` |
 

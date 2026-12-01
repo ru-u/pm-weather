@@ -550,3 +550,19 @@ and the arms' registration were frozen the same day (private commit `94f5bf4`;
 hashes in `docs/commitments.md`, published before the arms are deployed and
 before any pilot order). The text for a further study is still a draft. This
 entry authorises no order on any exchange.
+
+**D-061. Extra ERCOT paper arms deployed; no real-money trading until a paper
+test shows an edge (2026-12-01, owner decision).** The `paper-ercot` service was
+redeployed at 21:57 UTC from private commit `7d222b8` with the four extra paper
+arms of P5-paper (registered text and the refitted model's hash are in
+`docs/commitments.md`, published in commit `6585b7a` before this deployment).
+P5-paper's sample starts with operating day 2026-12-02. The primary arm, the
+frozen model and the P4-paper rule are unchanged (D-055). The owner decided
+against starting the ERCOT pilot: real money is used only when a registered
+paper test gives reason to think there is an edge, and the rule the pilot would
+mirror has been losing on paper. The pilot's frozen rules and a later amendment
+that lowers its size (both hashed in `docs/commitments.md`) stay unused; the
+service holds no Kalshi key and no pilot flag, so it cannot send an order. Work
+goes into the model instead: each change is tested as a challenger, first by
+walk-forward on days before the first Kalshi market (as in D-060), then as a
+paper arm registered before it starts.
