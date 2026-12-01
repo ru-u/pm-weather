@@ -566,3 +566,22 @@ service holds no Kalshi key and no pilot flag, so it cannot send an order. Work
 goes into the model instead: each change is tested as a challenger, first by
 walk-forward on days before the first Kalshi market (as in D-060), then as a
 paper arm registered before it starts.
+
+**D-062. ERCOT nowcast v3 chosen by a second round of challengers; it runs as a
+paper arm (2026-12-01).** Six changes to v2's recipe were tested by walk-forward
+on days up to 2026-08-27 (2024-01-01 to 2026-08-27 as test, 4,845 rows), under a
+rule committed before any fit. Two passed at the registered 99.2% level and
+improved further together: the chosen recipe scores 0.0683 against 0.0696 for
+v2's recipe refitted once a year, better by 0.0012 Brier (95% interval [0.0006,
+0.0019], about 1.8%). The other four changes did not pass. The gain is small
+next to the market's lead in P4E, and whether it shows against the market can
+only be seen prospectively, so v3 is tested as one more paper arm (P6-paper),
+registered and hashed in `docs/commitments.md` before it is deployed. The recipe
+includes a fixed refit schedule; each later fit is mechanical, uses no Kalshi
+price, and is hashed in a private append-only log before it serves. The recipe's
+details, the per-candidate results and the registration text are private until
+P6-paper is evaluated (D-053). The frozen v2, the P4-paper rule and the earlier
+arms are unchanged. Also on 2026-12-01: two more public ERCOT archives
+(NP6-345-CD and NP4-190-CD, from 2017-06) are being backfilled for the next
+round; parsers and table builders are in `pmw.energy` (`pmw ercot-build
+--extras`). No order is authorised by this entry.

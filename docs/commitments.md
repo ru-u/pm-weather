@@ -22,6 +22,8 @@ here, and this file's commit must predate the experiment's evaluation date.
 | ERCOT pilot rules, amendment 1 (smaller size; unused, D-061) | 2026-12-01, before any approval or order | not started | `491628f77b26efae55eadc81bdc8a4508ed8945f583396e00caeacac5fb80aa6` |
 | P5-paper (extra ERCOT paper arms) | 2026-12-01 21:50, before the arms were deployed | with P4-paper, on or after 2027-10-15 | `e7b0d8e5a9e3c31e0064c71bb0dd2ef02890c01374520340d8a85d498f1036ec` |
 | ERCOT v3 selection rule (D-060) | 2026-12-01, written before any fit; this hash was published after the run | 2026-12-01 (run once) | `6606cac61c936e208fbcae489fe1212741b55ac26703dfa1f6f15ffc996cc6f3` |
+| ERCOT model round 2, selection rule (D-062) | 2026-12-01, committed before any fit (private commit `be23355`); this hash was published after the run | 2026-12-01 (run once) | `88aa51490fe27f7ab2da0ec476a4a98b4d732bca61b90da3288859d0fd493c93` |
+| P6-paper (ERCOT nowcast v3 as a paper arm) | 2026-12-01, before the arm was deployed | with P4-paper, on or after 2027-10-15 | `7ffa8809f1812ac5fc55ddb913c3db56e8365b58cb85dee4adf0bce1636e32ce` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
 
@@ -40,6 +42,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 |---|---|---|
 | ERCOT nowcast v2 | P4E, P4-paper | `816ab8652eb46a59ce38f4f2f28e63e6926461b811b939c7949df4dd3dad48d9` |
 | ERCOT nowcast v2r (v2's recipe refitted on days to 2026-08-27, D-060) | P5-paper | `6838c7d46a25763c21b3ca384888dfa2dead58daced8136ef42c568087be14a3` |
+| ERCOT nowcast v3, first fit (days to 2026-08-27, D-062); later scheduled fits are hashed in a private append-only log before they serve | P6-paper | `6cca46db3196074fc70798c0bf6929b15807fa66f29bc0bed4ece9cbcd090e69` |
 | Snow nowcast v1 | P4S-T, P4S-paper secondary arm | `78867cd2f1abd34c34dbf344f59ee4fd14eb39d6c99c16422c6e87294f012b93` |
 | Snow nowcast v1.1 | P4S-paper primary | `d7c816dce2915a83126572ae2ce4a2822918c1daeaf36405ad56f9c574080c64` |
 
