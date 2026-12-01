@@ -230,6 +230,18 @@ Jobs run so far:
   2026-11-16 && pmw ercot-backfill np3-565-cd 2017-06-01 2026-11-16
   --post-hours 23,5,9,13,16"`. Forecasts are kept only for postings at
   23, 05, 09, 13 and 16 CT (the P3A decision slots), about 1.1 GB instead of 5.4 GB.
+- 2026-12-01 22:12 UTC `pmw ercot-probe --emils np4-190-cd,np4-732-cd,np4-737-cd,np6-345-cd,np6-905-cd`
+  (16 requests), to size further public archives before any backfill:
+
+  | Product | What | Oldest posting | Documents | Sample size |
+  | - | - | - | -: | -: |
+  | NP4-190-CD | Day-ahead settlement point prices, one file a day | 2014-05-01 | 4,599 | 186 KB |
+  | NP4-732-CD | Wind, hourly actual and forecast, posted hourly | 2014-05-01 | 110,295 | 11 KB |
+  | NP4-737-CD | Solar, hourly actual and forecast, posted hourly | 2016-02-10 | 94,719 | 2 KB |
+  | NP6-345-CD | Actual system load by weather zone, one file a day | 2014-05-01 | 4,597 | 1 KB |
+  | NP6-905-CD | Real-time settlement point prices, every 15 minutes | 2014-05-01 | 441,410 | 9 KB |
+
+  Nothing was backfilled. The service's start command is still this probe.
 
 ## `ercot-live` cron service (D-046)
 

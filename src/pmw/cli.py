@@ -306,6 +306,9 @@ def ercot_build(
     forecasts: bool = typer.Option(True, help="Also build forecast tables"),
     telemetry: bool = typer.Option(True, help="Also build real-time load tables (NP3-910-ER)"),
     actuals: bool = typer.Option(True, help="Build actual-load tables"),
+    extras: bool = typer.Option(
+        False, help="Only build weather-zone load (NP6-345-CD) and day-ahead prices (NP4-190-CD)"
+    ),
 ) -> None:
     """Build ERCOT actual-load, forecast and telemetry tables from the pulled archive (laptop)."""
     from pathlib import Path
@@ -313,6 +316,12 @@ def ercot_build(
     from pmw.energy.build import build_actuals, build_forecasts, build_telemetry
 
     _setup_logging()
+    if extras:
+        from pmw.energy.build import build_dam_prices, build_wz_load
+
+        typer.echo(json.dumps({"wz_load": build_wz_load(Path(root), Path(out))}, indent=1))
+        typer.echo(json.dumps({"dam_prices": build_dam_prices(Path(root), Path(out))}, indent=1))
+        return
     if actuals:
         typer.echo(json.dumps({"actuals": build_actuals(Path(root), Path(out))}, indent=1))
     if forecasts:

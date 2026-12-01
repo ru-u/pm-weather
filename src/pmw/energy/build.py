@@ -16,6 +16,10 @@ Outputs under data/interim/ercot/:
                              flagged model, which is what P3A uses
   forecast_hourly.parquet    hourly SystemTotal of the in-use model, per posting, for the
                              posting day and the next day only
+  wz_hourly_load.parquet     hourly load of the eight weather zones (NP6-345-CD), from the
+                             first complete posted version of each operating day
+  dam_prices.parquet         day-ahead settlement point prices (NP4-190-CD) of hubs and
+                             load zones, with each file's post time (join on it)
 """
 
 from __future__ import annotations
@@ -34,13 +38,16 @@ import pyarrow.parquet as pq
 
 from pmw.energy.ercot import (
     ACTUAL_LOAD_BY_FORECAST_ZONE,
+    ACTUAL_LOAD_BY_WEATHER_ZONE,
     AGG_ZONES,
     CENTRAL,
+    DAM_SETTLEMENT_POINT_PRICES,
     FZN_ZONES,
     IN_USE,
     LOAD_FORECAST_BY_WEATHER_ZONE,
     MIN_POINTS_PER_HOUR,
     REAL_TIME_LOAD,
+    WZN_ZONES,
     LoadHour,
     daily_peak,
     expected_hours,
@@ -48,7 +55,9 @@ from pmw.energy.ercot import (
     in_use_daily_peaks,
     is_complete,
     parse_agg_load_summary,
+    parse_dam_spp_csv,
     parse_load_by_forecast_zone_csv,
+    parse_load_by_weather_zone_csv,
     parse_load_forecast_csv,
     read_doc_csv,
 )
@@ -316,4 +325,72 @@ def build_telemetry(root: Path, out: Path, since: datetime | None = None) -> dic
         ]
         if gap
         else None,
+    }
+
+
+def build_wz_load(root: Path, out: Path, since: datetime | None = None) -> dict[str, Any]:
+    """Hourly load by weather zone, first complete posted version per operating day."""
+    docs = manifest_docs(root, ACTUAL_LOAD_BY_WEATHER_ZONE, since)
+    seen: set[date] = set()
+    hourly: list[dict[str, Any]] = []
+    bad = 0
+    for d in docs:  # post order: the first complete version of a day wins
+        try:
+            _, text = read_doc_csv(d.path.read_bytes())
+            rows = parse_load_by_weather_zone_csv(text)
+        except (ValueError, KeyError) as exc:
+            bad += 1
+            log.warning("doc %s unreadable: %s", d.doc_id, exc)
+            continue
+        for day in sorted({r.oper_day for r in rows} - seen):
+            mine = [r for r in rows if r.oper_day == day]
+            if len(mine) != expected_hours(day) or any(r.total is None for r in mine):
+                continue
+            seen.add(day)
+            for r in mine:
+                zones = {z.lower(): _f(r.zones[z]) for z in WZN_ZONES}
+                hourly.append({"oper_day": day, "hour_ending": r.hour_ending,
+                               "repeated": r.repeated, "post_utc": d.post_utc,
+                               "total": _f(r.total), **zones})  # fmt: skip
+    out.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.Table.from_pylist(hourly), out / "wz_hourly_load.parquet")
+    days = sorted(seen)
+    return {
+        "documents": len(docs),
+        "unreadable": bad,
+        "operating_days": len(days),
+        "first_day": str(days[0]) if days else None,
+        "last_day": str(days[-1]) if days else None,
+    }
+
+
+def build_dam_prices(root: Path, out: Path, since: datetime | None = None) -> dict[str, Any]:
+    """Day-ahead prices of hubs and load zones, one row per (file, delivery hour, point).
+    `post_utc` is when ERCOT posted the file: a feature may use a price only at a
+    decision time after it."""
+    docs = manifest_docs(root, DAM_SETTLEMENT_POINT_PRICES, since)
+    rows: list[dict[str, Any]] = []
+    bad = 0
+    days: set[date] = set()
+    for d in docs:
+        try:
+            _, text = read_doc_csv(d.path.read_bytes())
+            prices = parse_dam_spp_csv(text)
+        except (ValueError, KeyError) as exc:
+            bad += 1
+            log.warning("doc %s unreadable: %s", d.doc_id, exc)
+            continue
+        days |= {p.delivery_day for p in prices}
+        rows += [{"doc_id": d.doc_id, "post_utc": d.post_utc, "delivery_day": p.delivery_day,
+                  "hour_ending": p.hour_ending, "repeated": p.repeated, "point": p.point,
+                  "price": float(p.price)} for p in prices]  # fmt: skip
+    out.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.Table.from_pylist(rows), out / "dam_prices.parquet")
+    return {
+        "documents": len(docs),
+        "unreadable": bad,
+        "delivery_days": len(days),
+        "rows": len(rows),
+        "first_day": str(min(days)) if days else None,
+        "last_day": str(max(days)) if days else None,
     }

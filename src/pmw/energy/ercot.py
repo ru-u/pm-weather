@@ -250,6 +250,71 @@ def parse_load_by_forecast_zone_csv(text: str) -> list[LoadHour]:
     return rows
 
 
+# ---------------------------------------------------------------------------
+# NP6-345-CD (actual load by weather zone) and NP4-190-CD (day-ahead prices)
+# ---------------------------------------------------------------------------
+
+ACTUAL_LOAD_BY_WEATHER_ZONE = "np6-345-cd"
+DAM_SETTLEMENT_POINT_PRICES = "np4-190-cd"
+WZN_ZONES = ("COAST", "EAST", "FAR_WEST", "NORTH", "NORTH_C", "SOUTHERN", "SOUTH_C", "WEST")
+WZN_COLUMNS = ("OperDay", "HourEnding", *WZN_ZONES, "TOTAL", "DSTFlag")
+DAM_COLUMNS = ("DeliveryDate", "HourEnding", "SettlementPoint", "SettlementPointPrice", "DSTFlag")
+DAM_KEEP_PREFIXES = ("HB_", "LZ_")  # hubs and load zones; resource nodes are dropped
+
+
+def parse_load_by_weather_zone_csv(text: str) -> list[LoadHour]:
+    """Parse an NP6-345-CD CSV (hourly load of the eight weather zones and TOTAL)."""
+    reader = csv.reader(io.StringIO(text))
+    header = [h.strip() for h in next(reader)]
+    if tuple(header) != WZN_COLUMNS:
+        raise ValueError(f"unexpected NP6-345-CD header {header}; expected {list(WZN_COLUMNS)}")
+    rows = []
+    for rec in reader:
+        if not rec or not any(c.strip() for c in rec):
+            continue
+        r = dict(zip(header, rec, strict=True))
+        rows.append(
+            LoadHour(
+                oper_day=_us_date(r["OperDay"]),
+                hour_ending=_hour_ending(r["HourEnding"]),
+                repeated=_flag(r["DSTFlag"]),
+                zones={z: _decimal(r[z]) for z in WZN_ZONES},
+                total=_decimal(r["TOTAL"]),
+            )
+        )
+    return rows
+
+
+@dataclass(frozen=True)
+class DamPrice:
+    delivery_day: date
+    hour_ending: int  # 1..24, Central prevailing time
+    repeated: bool
+    point: str  # settlement point, e.g. HB_HUBAVG or LZ_NORTH
+    price: Decimal  # dollars per MWh
+
+
+def parse_dam_spp_csv(text: str, prefixes: tuple[str, ...] = DAM_KEEP_PREFIXES) -> list[DamPrice]:
+    """Parse an NP4-190-CD CSV (day-ahead settlement point prices), keeping the
+    settlement points whose name starts with one of `prefixes`."""
+    reader = csv.reader(io.StringIO(text))
+    header = [h.strip() for h in next(reader)]
+    if tuple(header) != DAM_COLUMNS:
+        raise ValueError(f"unexpected NP4-190-CD header {header}; expected {list(DAM_COLUMNS)}")
+    rows = []
+    for rec in reader:
+        if not rec or not any(c.strip() for c in rec):
+            continue
+        point = rec[2].strip()
+        if not point.startswith(prefixes):
+            continue
+        price = _decimal(rec[3])
+        if price is None:
+            continue
+        rows.append(DamPrice(_us_date(rec[0]), _hour_ending(rec[1]), _flag(rec[4]), point, price))
+    return rows
+
+
 def expected_hours(day: date) -> int:
     """Hours in an operating day in Central prevailing time: 23, 24 or 25."""
     start = datetime(day.year, day.month, day.day, tzinfo=CENTRAL)
