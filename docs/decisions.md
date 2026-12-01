@@ -525,3 +525,28 @@ decision time is missing from the paper record. `Storage.read_bytes` and
 a missing file is raised at once and writes are not retried. This is plumbing
 only: the frozen model, features and decision rule are unchanged, so it does not
 end P4-paper's sample under D-055. The missed run is not re-run off schedule.
+
+**D-060. ERCOT review: fail-closed loss stop, extra paper arms, no new model
+(2026-12-01).** A review after the first two weeks of ERCOT paper trading
+(D-055) led to four changes, all in the private repository (D-053) and none
+deployed yet. (1) The pilot order layer's loss stop read a local ledger file and
+a public results call, so missing results or a lost file could leave it open. It
+now rebuilds the ledger from the exchange's own record of its orders and counts
+any fill without a result two days after its event date as a total loss; the
+size caps in the draft rules were cut. (2) A challenger to the frozen ERCOT
+nowcast (D-044) was tested by a three-fold walk-forward on days up to 2026-08-27,
+with the selection rule written before any fit. No candidate beat v2's own
+recipe, so there is no new model; the feature and recalibration changes proposed
+by the review made it worse or did nothing. The same test showed the frozen fit
+is stale: on 2026-01-01 to 2026-08-27 v2's recipe trained to 2024 beat the fit
+trained to 2023 by 0.0022 Brier (95% interval [0.0010, 0.0037]). A refit of the
+unchanged recipe on days to 2026-08-27 was frozen as a separate model for paper
+testing only. (3) Extra paper arms were built to run beside the primary arm; they
+are decided after the primary's record is written and cannot change it. (4) The
+2026-11-30 loss finding was corrected on one point about which inputs the live
+dashboard feeds. The frozen model, the P4-paper rule and P4-paper's sample are
+unchanged, so D-055's condition holds. After the owner read them, the pilot rules
+and the arms' registration were frozen the same day (private commit `94f5bf4`;
+hashes in `docs/commitments.md`, published before the arms are deployed and
+before any pilot order). The text for a further study is still a draft. This
+entry authorises no order on any exchange.

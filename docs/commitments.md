@@ -18,6 +18,9 @@ here, and this file's commit must predate the experiment's evaluation date.
 | P4S-paper | 2026-11-17 14:25, amended same day | on or after 2027-05-15 | `df42ae563b20bd7c22df3c4eeb66b10df85b87a7fd00c387ed6a556711c31f90` |
 | P4-paper implementation clarifications | 2026-11-17, before the first sample day | with P4-paper | `3c454c2f8f6c819c2e5c0e4bd9e3dfdf3cf78a990a7db0163386cf4dc0acb9f8` |
 | P4-paper implementation clarifications, part 2 | 2026-11-17, before the first sample day | with P4-paper | `b07fbb3155ca7e7d34328e4a58eafc96aa81c388dc1b8688f9221dccc4de0b2d` |
+| ERCOT pilot rules | 2026-12-01 21:50, before any pilot order and before any approval | reported weekly; ends 2027-01-31 | `5bc1bc9eb6047dfc6162841b5143f1912ce9dab9bbf7024b2f6361d24269cf66` |
+| P5-paper (extra ERCOT paper arms) | 2026-12-01 21:50, before the arms were deployed | with P4-paper, on or after 2027-10-15 | `e7b0d8e5a9e3c31e0064c71bb0dd2ef02890c01374520340d8a85d498f1036ec` |
+| ERCOT v3 selection rule (D-060) | 2026-12-01, written before any fit; this hash was published after the run | 2026-12-01 (run once) | `6606cac61c936e208fbcae489fe1212741b55ac26703dfa1f6f15ffc996cc6f3` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
 
@@ -35,6 +38,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | Model | Used by | sha256 |
 |---|---|---|
 | ERCOT nowcast v2 | P4E, P4-paper | `816ab8652eb46a59ce38f4f2f28e63e6926461b811b939c7949df4dd3dad48d9` |
+| ERCOT nowcast v2r (v2's recipe refitted on days to 2026-08-27, D-060) | P5-paper | `6838c7d46a25763c21b3ca384888dfa2dead58daced8136ef42c568087be14a3` |
 | Snow nowcast v1 | P4S-T, P4S-paper secondary arm | `78867cd2f1abd34c34dbf344f59ee4fd14eb39d6c99c16422c6e87294f012b93` |
 | Snow nowcast v1.1 | P4S-paper primary | `d7c816dce2915a83126572ae2ce4a2822918c1daeaf36405ad56f9c574080c64` |
 
