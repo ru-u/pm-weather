@@ -68,3 +68,15 @@ def test_builders_write_tables_from_a_local_archive(tmp_path):
     # The file for 12-02 was posted at 12:33 CT on 12-01: usable at every decision time of 12-02.
     assert all(r["post_utc"].isoformat().startswith("2026-12-01T18:33") for r in t)
     assert len(pq.read_table(out / "wz_hourly_load.parquet")) == 24
+
+
+def test_weather_zone_station_set():
+    from pmw.energy.ercot import WZN_ZONES
+    from pmw.utils.config import load_ercot_stations_config, load_ercot_wz_stations_config
+
+    wz, base = load_ercot_wz_stations_config(), load_ercot_stations_config().stations
+    assert set(base) <= set(wz.stations)  # the five frozen stations are all in the wide set
+    assert set(wz.extra()) == set(wz.stations) - set(base) and len(wz.extra()) == 9
+    assert {s.wzone for s in wz.stations.values()} == {z.lower() for z in WZN_ZONES}
+    assert all(k == "K" + s.asos for k, s in wz.stations.items())
+    assert len({s.asos for s in wz.stations.values()}) == len(wz.stations)

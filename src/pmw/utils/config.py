@@ -176,3 +176,28 @@ class ErcotStationsConfig(BaseModel):
 
 def load_ercot_stations_config() -> ErcotStationsConfig:
     return ErcotStationsConfig.model_validate(_load("ercot_stations.yaml"))
+
+
+# ---------- ercot_stations_wz.yaml ----------
+
+
+class ErcotWzStation(BaseModel):
+    name: str
+    wzone: Literal[
+        "coast", "east", "far_west", "north", "north_c", "southern", "south_c", "west"
+    ]  # fmt: skip
+    asos: str
+    tz: str
+
+
+class ErcotWzStationsConfig(BaseModel):
+    stations: dict[str, ErcotWzStation]
+
+    def extra(self) -> dict[str, ErcotWzStation]:
+        """The stations that are not in ercot_stations.yaml (pulled separately)."""
+        base = load_ercot_stations_config().stations
+        return {k: v for k, v in self.stations.items() if k not in base}
+
+
+def load_ercot_wz_stations_config() -> ErcotWzStationsConfig:
+    return ErcotWzStationsConfig.model_validate(_load("ercot_stations_wz.yaml"))

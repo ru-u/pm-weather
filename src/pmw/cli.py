@@ -478,14 +478,21 @@ def nbm_pull(
     ),
     out: str = typer.Option("data/raw/nbm", help="Output root"),
     station_set: str = typer.Option(
-        "snow", "--station-set", help="snow (configs/stations.yaml) or ercot (ercot_stations.yaml)"
+        "snow",
+        "--station-set",
+        help="snow (configs/stations.yaml), ercot (ercot_stations.yaml) or ercot-wz (the "
+        "stations of ercot_stations_wz.yaml that are not in ercot_stations.yaml)",
     ),
 ) -> None:
     """Download archived NBM text blocks for the configured stations (resumable per day)."""
     from datetime import date as _date
     from pathlib import Path
 
-    from pmw.utils.config import load_ercot_stations_config, load_stations_config
+    from pmw.utils.config import (
+        load_ercot_stations_config,
+        load_ercot_wz_stations_config,
+        load_stations_config,
+    )
     from pmw.utils.timeutil import date_range
     from pmw.weather.nbm_text import NbmTextArchive, pull_day
 
@@ -496,8 +503,12 @@ def nbm_pull(
         stations = sorted(load_ercot_stations_config().stations)
         if out == "data/raw/nbm":
             out = "data/raw/nbm_ercot"  # never mix with the snow pull's day files
+    elif station_set == "ercot-wz":
+        stations = sorted(load_ercot_wz_stations_config().extra())
+        if out == "data/raw/nbm":
+            out = "data/raw/nbm_ercot_wz"  # never mix with the five-station pull's day files
     else:
-        raise typer.BadParameter("--station-set must be snow or ercot")
+        raise typer.BadParameter("--station-set must be snow, ercot or ercot-wz")
     if hours == "ercot-decisions":
         from pmw.features.ercot_weather import nbh_cycle_hours_for_day
 
@@ -530,6 +541,9 @@ def asos_pull(
     first_year: int = typer.Argument(2020, help="First year"),
     last_year: int = typer.Argument(..., help="Last year (the current year is refreshed)"),
     out: str = typer.Option("data/raw/asos", help="Output root"),
+    station_set: str = typer.Option(
+        "ercot", "--station-set", help="ercot (ercot_stations.yaml) or ercot-wz (the others)"
+    ),
 ) -> None:
     """Hourly ASOS temperatures (IEM) for the ERCOT stations, one request per station-year."""
     import time as _time
@@ -537,11 +551,16 @@ def asos_pull(
 
     import httpx
 
-    from pmw.utils.config import load_ercot_stations_config
+    from pmw.utils.config import load_ercot_stations_config, load_ercot_wz_stations_config
     from pmw.weather.asos import pull_year
 
     _setup_logging()
-    stations = [s.asos for s in load_ercot_stations_config().stations.values()]
+    if station_set == "ercot":
+        stations = [s.asos for s in load_ercot_stations_config().stations.values()]
+    elif station_set == "ercot-wz":
+        stations = [s.asos for s in load_ercot_wz_stations_config().extra().values()]
+    else:
+        raise typer.BadParameter("--station-set must be ercot or ercot-wz")
     with httpx.Client(timeout=300, headers={"User-Agent": "pmw-research/0.1"}) as client:
         for st in stations:
             for year in range(first_year, last_year + 1):

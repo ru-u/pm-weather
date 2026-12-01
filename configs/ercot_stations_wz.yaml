@@ -1,0 +1,24 @@
+# A wider station set for ERCOT weather features: one to three stations for each
+# of the eight weather zones of the NP6-345-CD report (actual load by weather
+# zone). Kept apart from ercot_stations.yaml, whose five stations and four
+# forecast zones are what the frozen v2 features read: never change that file.
+#
+# `wzone` is the weather zone's column name in wz_hourly_load.parquet.
+# `asos` is the IEM ASOS identifier (ICAO without the leading K).
+# The first five stations are the ones in ercot_stations.yaml; pulls with
+# `--station-set ercot-wz` fetch only the others, into their own folders.
+stations:
+  KIAH: {name: Houston Intercontinental, wzone: coast, asos: IAH, tz: America/Chicago}
+  KDFW: {name: Dallas-Fort Worth International, wzone: north_c, asos: DFW, tz: America/Chicago}
+  KAUS: {name: Austin-Bergstrom, wzone: south_c, asos: AUS, tz: America/Chicago}
+  KSAT: {name: San Antonio International, wzone: south_c, asos: SAT, tz: America/Chicago}
+  KMAF: {name: Midland International, wzone: far_west, asos: MAF, tz: America/Chicago}
+  KHOU: {name: Houston Hobby, wzone: coast, asos: HOU, tz: America/Chicago}
+  KACT: {name: Waco Regional, wzone: north_c, asos: ACT, tz: America/Chicago}
+  KTYR: {name: Tyler Pounds Regional, wzone: east, asos: TYR, tz: America/Chicago}
+  KSPS: {name: Wichita Falls, wzone: north, asos: SPS, tz: America/Chicago}
+  KABI: {name: Abilene Regional, wzone: west, asos: ABI, tz: America/Chicago}
+  KSJT: {name: San Angelo Regional, wzone: west, asos: SJT, tz: America/Chicago}
+  KCRP: {name: Corpus Christi International, wzone: southern, asos: CRP, tz: America/Chicago}
+  KBRO: {name: Brownsville South Padre Island International, wzone: southern, asos: BRO, tz: America/Chicago}
+  KLRD: {name: Laredo International, wzone: southern, asos: LRD, tz: America/Chicago}
