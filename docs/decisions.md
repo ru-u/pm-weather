@@ -585,3 +585,25 @@ arms are unchanged. Also on 2026-12-01: two more public ERCOT archives
 (NP6-345-CD and NP4-190-CD, from 2017-06) are being backfilled for the next
 round; parsers and table builders are in `pmw.energy` (`pmw ercot-build
 --extras`). No order is authorised by this entry.
+
+**D-063. Paper service: one crashed run on a new image, fixed; the v3 paper arm
+is deployed (2026-12-01).** The image deployed at 21:57 UTC (D-061) crashed on
+its first scheduled run, the 16:55 CT run on 2026-12-01 (22:58 UTC): the run
+command imported the pilot's order code even with the pilot switched off, and
+the paper image does not install that code's signing dependency. The run stopped
+at import, before any decision, so no paper fill was made or lost, but the 17 CT
+decision time of 2026-12-01 is missing from the paper record. That decision time
+is outside P4-paper's primary rule; the day's primary decisions had all run on
+the previous image. As in D-059, the missed run is not re-run off schedule. The
+order code is now imported only when the pilot flag is set, with tests for the
+path that failed, and the fixed build was run in an environment built the way
+the image is (a replay of an earlier decision time, extra arms included) before
+it was deployed. The service was redeployed at 23:07 UTC from private commit
+`0d1f409`, which also adds the v3 arm of P6-paper (D-062; its registration and
+the model's hash were published in commit `b1c51e1`, before this deployment).
+P5-paper's and P6-paper's samples both start with operating day 2026-12-02. The
+service still holds no Kalshi key and no pilot flag. This is plumbing: the
+frozen model, its features and the P4-paper rule are unchanged, so D-055's
+condition holds. Lesson for later deployments: test a new image's run command in
+an environment built like the image, not in the development environment, before
+its first scheduled run. No order is authorised by this entry.

@@ -241,7 +241,12 @@ Jobs run so far:
   | NP6-345-CD | Actual system load by weather zone, one file a day | 2014-05-01 | 4,597 | 1 KB |
   | NP6-905-CD | Real-time settlement point prices, every 15 minutes | 2014-05-01 | 441,410 | 9 KB |
 
-  Nothing was backfilled. The service's start command is still this probe.
+  Nothing was backfilled by the probe itself.
+- 2026-12-01 22:14 UTC `sh -c "pmw ercot-backfill np6-345-cd 2017-06-01
+  2026-12-01 && pmw ercot-backfill np4-190-cd 2017-06-01 2026-12-01"`: every
+  posted version of both daily products from June 2017 (about 0.7 GB in all,
+  nearly all of it day-ahead prices). The job's counters in the log are running
+  totals, not per month. This is still the service's start command.
 
 ## `ercot-live` cron service (D-046)
 
