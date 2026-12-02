@@ -32,6 +32,7 @@ from pmw.energy.ercot import MIN_POINTS_PER_HOUR
 CT = ZoneInfo("America/Chicago")
 DECISION_HOURS = (0, 6, 10, 14, 17)
 SLOT_FOR_HOUR = {0: 23, 6: 5, 10: 9, 14: 13, 17: 16}
+SLOT_HOURS = frozenset(SLOT_FOR_HOUR.values())  # Central posting hours kept before 2026-11-15
 TRAIN_END = date(2023, 12, 31)  # fit
 CALIB_END = date(2024, 12, 31)  # calibrate (sigma scale, conformal)
 VALID_END = date(2026, 8, 27)  # choose models and blends; last day before Kalshi
@@ -197,7 +198,13 @@ def build_dataset(t: Tables, start: date, end: date, targets: bool = True) -> pd
             peak_he = int(fc.loc[fc["system_total"].idxmax(), "hour_ending"])
             mods = models_by_doc.get((post["doc_id"], d))
             mp = mods["peak"].to_numpy(float) if mods is not None else np.array([])
-            prev = posts.iloc[-2]["peak"] if len(posts) > 1 else math.nan
+            # Revision since the previous SLOT posting (D-066). The archive holds the
+            # five slot postings a day up to 2026-11-14 and every hourly posting since;
+            # "the previous posting on file" would mean a one-hour revision live and a
+            # four-to-seven-hour one in training.
+            earlier = posts.iloc[:-1]
+            earlier = earlier[earlier["post_utc"].dt.tz_convert(CT).dt.hour.isin(SLOT_HOURS)]
+            prev = earlier.iloc[-1]["peak"] if len(earlier) else math.nan
             # Recent bias: telemetry daily max / day-ahead forecast, days strictly before d.
             ratios = []
             for k in range(1, 15):

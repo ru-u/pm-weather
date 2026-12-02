@@ -173,3 +173,38 @@ def test_dataset_without_targets_keeps_unsettled_days_with_the_same_features():
     assert live[["R", "A", "y"]].isna().all().all()
     feats = [c for c in full.columns if c not in ("R", "A", "y")]
     pd.testing.assert_frame_equal(live[feats], full[feats])
+
+
+def test_revision_is_measured_from_the_previous_slot_posting_even_with_hourly_postings():
+    """D-066: with every hourly posting on file (live since 2026-11-15), rev_rel must
+    still be the revision since the previous slot posting, as in training."""
+    days = [date(2024, 7, 1) + timedelta(days=i) for i in range(20)]
+    t = _tables(days)
+    slots_only = ep.build_dataset(t, days[0], days[-1])
+    # Add an off-slot posting at 08:30 CT on each day, 3% above the curve; the 09 CT
+    # slot posting (which serves 10 CT) follows it.
+    extra_pk, extra_h = [], []
+    base = t.fc_hourly.groupby("delivery_day")
+    for k, d in enumerate(days):
+        post = (datetime.combine(d, datetime.min.time(), tzinfo=ep.CT) + timedelta(hours=8, minutes=30)).astimezone(ep.UTC)  # fmt: skip
+        doc = 10_000 + k
+        curve = base.get_group(d).drop_duplicates("hour_ending")
+        peak = float(
+            t.fc_peaks[(t.fc_peaks["delivery_day"] == d) & t.fc_peaks["in_use"]]["peak"].iloc[-1]
+        )
+        extra_pk.append({"doc_id": doc, "post_utc": post, "delivery_day": d, "model": "INUSE",
+                         "in_use": True, "peak": peak * 1.03})  # fmt: skip
+        for r in curve.itertuples():
+            extra_h.append({"doc_id": doc, "post_utc": post, "delivery_day": d, "hour_ending": r.hour_ending,
+                            "repeated": False, "system_total": r.system_total * 1.03})  # fmt: skip
+    t.fc_peaks = pd.concat([t.fc_peaks, pd.DataFrame(extra_pk)], ignore_index=True)
+    t.fc_hourly = pd.concat([t.fc_hourly, pd.DataFrame(extra_h)], ignore_index=True)
+    for df in (t.fc_hourly, t.fc_peaks):
+        df["post_utc"] = pd.to_datetime(df["post_utc"], utc=True)
+    hourly = ep.build_dataset(t, days[0], days[-1])
+    pd.testing.assert_series_equal(hourly["rev_rel"], slots_only["rev_rel"])
+    pd.testing.assert_frame_equal(hourly, slots_only)
+    # The fixture's revisions are real ones: 1% at 06 CT (23 to 05 CT unchanged), then
+    # down 1% from 05 to 09 CT.
+    ten = slots_only[slots_only["hour"] == 10]["rev_rel"]
+    assert ten.round(6).eq(round((1.0 - 1.01) / 1.0, 6)).all()
