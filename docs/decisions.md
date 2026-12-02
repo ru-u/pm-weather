@@ -699,3 +699,37 @@ posting other than those five slots is added to the historical archive (it
 would move the trained definition too), and the quarterly refits due
 2027-01-01 wait on the choice, because their calibration year contains both
 kinds of day. No order is authorised by this entry.
+
+**D-067. D-066 resolved: the forecast revision input is defined on the slot
+postings everywhere (2026-12-02, owner decision).** The owner chose option (a).
+`rev_rel` is now the revision since the previous posting at one of the five slot
+hours (23, 05, 09, 13, 16 CT), whatever else is on file (public commit `8dcafd2`,
+with a test that fails on the old code). Rebuilt training rows are identical to
+the saved modelling dataset (checked on 2017-07 to 2019-12 and 2023-01 to
+2026-08-27), so no frozen model, walk-forward result or registered P4E result
+changes. Replays of 2026-12-01 00 and 10 CT in an environment built like the
+image now serve the trained values (-0.0091 and +0.0175, against 0.0009 and 0.0000
+before). The paper service was redeployed at 06:04 UTC from private commit
+`3917663` with the public package pinned to `8dcafd2`; the first decision with the
+fix is 06 CT on operating day 2026-12-02 (12:00 UTC); the 00 CT decision of that day ran on the
+previous image, with all six extra arms recorded. Deviation for P4-paper, logged here as its registration requires:
+its frozen model and rule are unchanged, but its scorer rebuilds inputs from the
+archive with the fixed definition, so for operating days 2026-11-18 to the
+deployment its probabilities can differ slightly from the live record (D-066:
+mean change per strike 0.0006 to 0.0035, one strike of one decision by 0.10). The
+same holds for every paper arm. From the deployment on, the live record and the
+scorer agree. Archiving the other hourly postings of NP3-565-CD is now safe for
+the model and is the next data job. No order is authorised by this entry.
+
+**D-068. ERCOT round 7 of challengers (changes to the fitting): nothing passed,
+v4 stays the newest recipe (2026-12-02).** Four changes to how the model is
+fitted were tested against v4's recipe by the same walk-forward, under a rule
+whose hash was published (commit `3461b62`) before any fit; the round was asked
+for by the owner. None passed the registered 98.75% level. Two were slightly
+better on average but inside their intervals (by 0.00007 and 0.00008 Brier), one
+changed nothing, and one was clearly worse (by 0.0015, interval
+[-0.0026, -0.0005]). There is no v5. Twenty-two candidates have now been tried in
+seven rounds and three have passed. Together with D-065 this covers both the
+inputs on disk and the form of the model; the remaining model work is new
+information, starting with the hourly ERCOT forecast postings, which D-067 made
+safe to archive. No order is authorised by this entry.
