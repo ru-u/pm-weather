@@ -181,6 +181,12 @@ one and plugs in through the `pmw.strategies` / `pmw.models` entry points.
 - Real CSV layouts: NP6-346-CD `OperDay,HourEnding,NORTH,SOUTH,WEST,HOUSTON,
   TOTAL,DSTFlag`; NP3-565-CD `DeliveryDate,HourEnding,<8 weather zones>,
   SystemTotal,Model,InUseFlag,DSTFlag`, 8 models x 192 hours per posting.
+- NP3-565-CD on file: five postings a day (23, 05, 09, 13, 16 CT) up to
+  2026-11-14, every hourly posting since (the live collector keeps them all).
+  `rev_rel` in `build_dataset` uses "the previous posting on file", so it means a
+  4 to 7 hour revision in training and a 1 hour revision live (D-066, open). Do
+  not backfill other postings into `raw/ercot/np3-565-cd`, and do not rebuild
+  modelling rows across 2026-11-15 without settling D-066 first.
 - Kalshi daily ERCOT markets open 23:00 CT the evening before the operating day
   and close 23:55 CT on it; Kalshi settles 7 to 12.5 hours after close.
 

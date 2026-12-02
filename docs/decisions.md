@@ -670,3 +670,32 @@ weather model), not on more features from the same inputs, and the evidence
 against the market comes from the registered paper arms. For this round the forecast parser learned to keep the weather-zone columns
 of NP3-565-CD (`forecast_wz_hourly.parquet`, `pmw ercot-build --extras`). No
 order is authorised by this entry.
+
+**D-066. Found: one model input is computed differently live than in training
+(2026-12-02). Nothing is changed yet; the owner decides.** `rev_rel`, a feature
+of every ERCOT nowcast version, is ERCOT's revision of its forecast peak since
+the previous posting on file (`pmw.models.ercot_peak.build_dataset`). The
+historical archive holds five postings a day (23, 05, 09, 13 and 16 CT, D-035's
+storage limit), so in training the previous posting is four to seven hours
+older. The live collector saves every hourly posting (since 2026-11-15), so
+live, and in any table rebuilt from the archive for those days, it is one hour
+older. Measured on all 69 decisions the paper service has made (2026-11-17 to
+12-01), from its saved feature rows and the postings, with no book, price or
+outcome read: the live value is about a quarter of the trained one in size
+(mean absolute 0.0011 against 0.0045) and correlates 0.24 with it. The effect on
+the frozen v2's probabilities over a 500 MW strike ladder is small: the mean
+absolute change per strike is 0.0006 to 0.0035 by decision hour, one strike of
+one decision (2026-11-25, 06 CT) moves by 0.10, and no other strike moves by
+more than 0.05. P4E's sample (to 2026-11-14) is not affected. P4-paper's sample
+and every paper arm are, alike and since their first day. The 2026-12-01 review
+checked levels and missing values of the live inputs and did not catch this.
+Options: (a) define the feature on the five slot postings wherever it is
+computed, which restores the trained input for every arm from the fix onward and
+makes the registered scorer compute it that way for the whole sample; (b) leave
+it, so the live record and the scorer stay as they are and the models keep
+seeing a near-constant input. Either is a logged deviation for P4-paper, whose
+frozen model and rule are untouched in both. Until the owner chooses: no
+posting other than those five slots is added to the historical archive (it
+would move the trained definition too), and the quarterly refits due
+2027-01-01 wait on the choice, because their calibration year contains both
+kinds of day. No order is authorised by this entry.
