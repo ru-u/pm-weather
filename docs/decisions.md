@@ -686,7 +686,7 @@ outcome read: the live value is about a quarter of the trained one in size
 the frozen v2's probabilities over a 500 MW strike ladder is small: the mean
 absolute change per strike is 0.0006 to 0.0035 by decision hour, one strike of
 one decision (2026-11-25, 06 CT) moves by 0.10, and no other strike moves by
-more than 0.05. P4E's sample (to 2026-11-14) is not affected. P4-paper's sample
+more than 0.05. P4E's sample (to 2026-11-13) is not affected. P4-paper's sample
 and every paper arm are, alike and since their first day. The 2026-12-01 review
 checked levels and missing values of the live inputs and did not catch this.
 Options: (a) define the feature on the five slot postings wherever it is
