@@ -384,17 +384,22 @@ class ForecastHour:
     model: str
     in_use: bool  # the model ERCOT flags as in use for this posting
     system_total: Decimal | None
+    zones: dict[str, Decimal | None] | None = None  # by LF_ZONES name, when asked for
 
 
-def parse_load_forecast_csv(text: str) -> list[ForecastHour]:
+def parse_load_forecast_csv(text: str, zones: bool = False) -> list[ForecastHour]:
     """Parse an NP3-565-CD CSV (one posting: every model, ~8 days hourly).
 
-    Only the columns we use are required; zone columns are not kept. Fails
-    loudly when a required column is absent.
+    Only the columns we use are required; the weather-zone columns are kept (and
+    required) only with `zones=True`. Fails loudly when a required column is absent.
     """
     reader = csv.reader(io.StringIO(text))
     header = [h.strip() for h in next(reader)]
-    need = ("DeliveryDate", "HourEnding", "SystemTotal", "Model", "InUseFlag", "DSTFlag")
+    need: tuple[str, ...] = (
+        "DeliveryDate", "HourEnding", "SystemTotal", "Model", "InUseFlag", "DSTFlag",
+    )  # fmt: skip
+    if zones:
+        need = (*need, *LF_ZONES)
     missing = [c for c in need if c not in header]
     if missing:
         raise ValueError(f"NP3-565-CD header lacks {missing}: {header}")
@@ -411,6 +416,7 @@ def parse_load_forecast_csv(text: str) -> list[ForecastHour]:
                 model=rec[idx["Model"]].strip(),
                 in_use=_flag(rec[idx["InUseFlag"]]),
                 system_total=_decimal(rec[idx["SystemTotal"]]),
+                zones={z: _decimal(rec[idx[z]]) for z in LF_ZONES} if zones else None,
             )
         )
     return out

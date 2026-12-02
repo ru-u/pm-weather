@@ -70,6 +70,46 @@ def test_builders_write_tables_from_a_local_archive(tmp_path):
     assert len(pq.read_table(out / "wz_hourly_load.parquet")) == 24
 
 
+def test_forecast_by_weather_zone_parses_and_builds(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from pmw.energy.build import LF_TO_WZ, build_forecast_wz
+    from pmw.energy.ercot import LF_ZONES, WZN_ZONES, parse_post_datetime, read_doc_csv
+
+    raw = (FIX / "ercot_np3-565-cd_20261115T1930.zip").read_bytes()
+    _, text = read_doc_csv(raw)
+    rows = er.parse_load_forecast_csv(text, zones=True)
+    assert er.parse_load_forecast_csv(text)[0].zones is None  # not kept unless asked for
+    first = rows[0]
+    assert first.zones is not None and set(first.zones) == set(LF_ZONES)
+    # The first data line of the real file: the zone columns add up to SystemTotal.
+    line = text.split("\n")[1].split(",")
+    assert float(first.zones["Coast"]) == float(line[2])
+    for r in rows[:500]:
+        assert r.zones is not None and r.system_total is not None
+        assert abs(sum(float(v) for v in r.zones.values()) - float(r.system_total)) < 0.5
+    # Both reports' zone names map to the same eight table columns.
+    assert sorted(LF_TO_WZ.values()) == sorted(z.lower() for z in WZN_ZONES)
+    with pytest.raises(ValueError, match="lacks"):
+        er.parse_load_forecast_csv(text.replace("FarWest", "Far", 1), zones=True)
+
+    rel = "raw/ercot/np3-565-cd/2026/11/1.zip"
+    (tmp_path / rel).parent.mkdir(parents=True)
+    (tmp_path / rel).write_bytes(raw)
+    mf = tmp_path / "raw/ercot/np3-565-cd/manifest/2026-11.parquet"
+    mf.parent.mkdir(parents=True)
+    post = parse_post_datetime("2026-11-15T19:30:00.000")
+    pq.write_table(pa.Table.from_pylist([{"doc_id": 7, "path": rel, "post_datetime_utc": post}]), mf)  # fmt: skip
+    info = build_forecast_wz(tmp_path, tmp_path / "out")
+    assert info["unreadable"] == 0 and info["postings"] == 1
+    t = pq.read_table(tmp_path / "out" / "forecast_wz_hourly.parquet").to_pylist()
+    # One in-use row per hour, for the posting day and the next day only.
+    assert len(t) == 48 and {str(r["delivery_day"]) for r in t} == {"2026-11-15", "2026-11-16"}
+    for r in t:
+        assert abs(sum(r[z] for z in LF_TO_WZ.values()) - r["system_total"]) < 0.5
+
+
 def test_weather_zone_station_set():
     from pmw.energy.ercot import WZN_ZONES
     from pmw.utils.config import load_ercot_stations_config, load_ercot_wz_stations_config

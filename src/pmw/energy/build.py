@@ -20,6 +20,9 @@ Outputs under data/interim/ercot/:
                              first complete posted version of each operating day
   dam_prices.parquet         day-ahead settlement point prices (NP4-190-CD) of hubs and
                              load zones, with each file's post time (join on it)
+  forecast_wz_hourly.parquet hourly forecast of the in-use model by weather zone, per
+                             posting, for the posting day and the next day only; zone
+                             columns named as in wz_hourly_load.parquet
 """
 
 from __future__ import annotations
@@ -361,6 +364,44 @@ def build_wz_load(root: Path, out: Path, since: datetime | None = None) -> dict[
         "operating_days": len(days),
         "first_day": str(days[0]) if days else None,
         "last_day": str(days[-1]) if days else None,
+    }
+
+
+# NP3-565-CD names the weather zones differently from NP6-345-CD; the tables use the latter's.
+LF_TO_WZ = {
+    "Coast": "coast", "East": "east", "FarWest": "far_west", "North": "north",
+    "NorthCentral": "north_c", "SouthCentral": "south_c", "Southern": "southern", "West": "west",
+}  # fmt: skip
+
+
+def build_forecast_wz(root: Path, out: Path, since: datetime | None = None) -> dict[str, Any]:
+    """Hourly in-use forecast by weather zone, per posting, posting day and the next."""
+    docs = manifest_docs(root, LOAD_FORECAST_BY_WEATHER_ZONE, since)
+    rows_out: list[dict[str, Any]] = []
+    bad = 0
+    for d in docs:
+        try:
+            _, text = read_doc_csv(d.path.read_bytes())
+            rows = parse_load_forecast_csv(text, zones=True)
+        except (ValueError, KeyError) as exc:
+            bad += 1
+            log.warning("doc %s unreadable: %s", d.doc_id, exc)
+            continue
+        post_day = d.post_utc.astimezone(CENTRAL).date()
+        for r in rows:
+            if r.in_use and 0 <= (r.delivery_day - post_day).days <= 1:
+                assert r.zones is not None
+                rows_out.append({"doc_id": d.doc_id, "post_utc": d.post_utc,
+                                 "delivery_day": r.delivery_day, "hour_ending": r.hour_ending,
+                                 "repeated": r.repeated, "system_total": _f(r.system_total),
+                                 **{LF_TO_WZ[z]: _f(v) for z, v in r.zones.items()}})  # fmt: skip
+    out.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.Table.from_pylist(rows_out), out / "forecast_wz_hourly.parquet")
+    return {
+        "documents": len(docs),
+        "unreadable": bad,
+        "postings": len({r["doc_id"] for r in rows_out}),
+        "rows": len(rows_out),
     }
 
 
