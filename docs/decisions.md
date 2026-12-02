@@ -652,3 +652,21 @@ Also recorded here:
   have none.
 
 No order is authorised by this entry.
+
+**D-065. ERCOT round 6 of challengers: nothing passed, v4 stays the newest recipe
+(2026-12-02).** Two more changes were tested against v4's recipe by the same
+walk-forward, under a rule whose hash was published (commit `36e1229`) before any
+of the round's features was computed. Neither passed at the registered 97.5%
+level: one was indistinguishable from v4 (better by 0.0001 Brier, interval
+[-0.0001, +0.0003]) and one was worse (by 0.0008, interval [-0.0016, -0.0001]).
+There is no v5. One clarification was made before any feature was computed and
+is logged with the result: a bulletin element changed units between NBM versions
+in September 2020, and the earlier values were put on the later unit. Eighteen
+candidates have now been tried in six rounds on the same test days and three
+have passed; the last ten produced one pass. Further rounds on these days with
+the inputs on disk would mostly add multiple-testing risk, so the model work
+pauses here unless new information is added (more of ERCOT's forecast postings,
+or a second weather model), and the evidence is left to the registered paper
+arms. For this round the forecast parser learned to keep the weather-zone columns
+of NP3-565-CD (`forecast_wz_hourly.parquet`, `pmw ercot-build --extras`). No
+order is authorised by this entry.
