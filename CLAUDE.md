@@ -189,6 +189,10 @@ one and plugs in through the `pmw.strategies` / `pmw.models` entry points.
   `pmw nbm-parse` fetch and parse them. Only the 01/07/13/19Z cycles carry the
   24-hour snow percentiles (`S24P1/2/5/7/9`, tenths of an inch, periods ending
   12Z). Join on `available_at`, never on the cycle time.
+- Live hourly bulletins (`ercot-live`): each run tries only the cycles one and
+  two hours old. A cycle NOAA posts later than that is never saved, and the
+  decision that needed it has empty forecast features (2026-12-01, cycles 14Z and
+  15Z, D-064). Rare: one decision in the first 69.
 
 **Statistics**
 - Snow outcomes are clustered: one storm moves several cities, and all strikes

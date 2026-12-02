@@ -209,13 +209,19 @@ markets. Any edge has to come from information or modelling the crowd does not
 use, and has to be shown prospectively on data the model never saw, against
 real bid and ask prices after fees. The samples are small and clustered (about
 20 effective weeks of snow history, 12 calendar weeks of ERCOT), which is why
-every interval above is clustered by week and the two open tests are
+every interval above is clustered by week and the open tests are
 prospective:
 
 | Prospective test | Sample | Scored |
 | - | - | - |
 | P4-paper: ERCOT nowcast on live books (also the market against ERCOT's forecast) | operating days 2026-11-18 to 2027-09-30 | once, on or after 2027-10-15 |
 | P4S-paper: snow nowcast on live storm-window books | windows 2026-11-18 to 2027-04-30 | once, on or after 2027-05-15 |
+| P5-, P6- and P7-paper: six more paper-only arms on the ERCOT books (registered alternatives to the primary arm, among them the model refitted and two later model versions, each chosen by pre-registered walk-forward rounds on days before the first Kalshi market) | operating days 2026-12-02 to 2027-09-30 | with P4-paper |
+| PP: a paper study of ERCOT order books late in the operating day | logged books to early 2027 | once, on or after 2027-02-07 |
+
+The later model versions improved the walk-forward score by about 1.8% and then
+1.35% (D-062, D-064), small next to the market's lead in P4E, which is why they
+are tested as paper arms and not traded. No arm sends an order.
 
 ## Quickstart
 

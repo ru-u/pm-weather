@@ -607,3 +607,48 @@ frozen model, its features and the P4-paper rule are unchanged, so D-055's
 condition holds. Lesson for later deployments: test a new image's run command in
 an environment built like the image, not in the development environment, before
 its first scheduled run. No order is authorised by this entry.
+
+**D-064. ERCOT nowcast v4 chosen by three more rounds of challengers; it runs as
+a paper arm (2026-12-02).** Eight more changes to the model's recipe were tested
+by the same walk-forward (days up to 2026-08-27; test 2024-01-01 to 2026-08-27,
+4,845 rows), in three rounds, each under a rule committed before any of its fits
+(hashes in `docs/commitments.md`; round 5's was published before its inputs had
+finished downloading). One change passed at its round's registered 97.5% level:
+the chosen recipe scores 0.0674 against 0.0683 for v3's, better by 0.0009 Brier
+(interval [0.0004, 0.0015], about 1.35%). The other seven did not pass, and the
+rules for combining rounds left the one change as v4. Sixteen candidates have
+now been tried on the same test days and each interval corrects only for its own
+round, so this table is weak evidence: v4 is tested as one more paper arm
+(P7-paper), registered with the first fit's hash in commit `2f3265f` before it
+was deployed. As with v3, the recipe has a fixed refit schedule and each later
+fit is hashed in a private append-only log before it serves; the recipe's
+details, the per-candidate results and the registration text are private until
+P7-paper is evaluated (D-053). The paper service was redeployed at 01:58 UTC on
+2026-12-02 from private commit `1a9f17e`, after the build was run in an
+environment built the way the image is (D-063's lesson); P7-paper's sample
+starts with operating day 2026-12-02, the same day as P5-paper's and P6-paper's.
+The service still holds no Kalshi key and no pilot flag, and the frozen v2, the
+P4-paper rule and the earlier arms are unchanged, so D-055's condition holds.
+
+Also recorded here:
+
+- **PP**, a paper study of ERCOT order books late in the operating day, is
+  registered (hash in commit `ef30532`). It reads only logged books and is
+  evaluated once, on or after 2027-02-07.
+- **Data.** The backfills of NP6-345-CD (actual load by weather zone, 3,470 days)
+  and NP4-190-CD (day-ahead settlement point prices, 3,472 postings) from
+  2017-06 are complete and parse without an unreadable file; the weather-zone
+  totals match the forecast-zone table within 0.01 MW on every hour. A wider
+  station set (`configs/ercot_stations_wz.yaml`, 14 stations over the eight
+  weather zones) has its bulletins and observations pulled for research; the
+  live collector and the paper service still use the five-station set.
+- **One live decision without forecast features.** At the 10 CT decision of
+  2026-12-01, NOAA had posted the bulletin cycle the features use too late (the
+  13Z cycle came 2.6 hours after its issue time, the next two later still), so
+  the weather forecast features were empty for every model at that decision and
+  the two cycles are not in the live snapshots. It is the only such decision of
+  the 69 made since 2026-11-18. Nothing is changed or re-run: a model sees an
+  empty feature as it would in the historical data, where 0.7% of the test rows
+  have none.
+
+No order is authorised by this entry.
