@@ -27,6 +27,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | ERCOT model round 3, selection rule | 2026-12-01, committed before any round-3 fit (private commit `859f0c6`); this hash was published with three of its four candidates scored and the fourth waiting for data | 2026-12-01 and after (each candidate run once) | `f769528f29c5b2ad860ca9d5aa702eb87d3dbd282ace6616f8874a25179cc429` |
 | ERCOT model round 4, selection rule | 2026-12-01, committed before any round-4 fit or feature build (private commit `7c03227`); this hash was published with one of its two candidates scored | 2026-12-01 (run once) | `0abec2b2a717c6bdc7b9806d67ca6b887512ab11edfca77360c9c07e303a8149` |
 | ERCOT model round 5, selection rule | 2026-12-01, committed before any round-5 fit or feature build (private commit `c0bdb43`); this hash was published before the round's inputs had finished downloading | 2026-12-02 (run once) | `88b6242a6ecebd334744a8d99ca7d38681e4718f97aed9c793333de0b6d13a3e` |
+| P7-paper (ERCOT nowcast v4 as a paper arm, D-064) | 2026-12-02, before the arm was deployed | with P4-paper, on or after 2027-10-15 | `4d944c5c4fad8b61b9df2037d795d39b398ec71fd3d7c5cfbe43251a730d5add` |
 | PP (a paper study of ERCOT order books late in the operating day) | 2026-12-01, before any book later than the paper trader's decision times was joined to an outcome | once, on or after 2027-02-07 | `8e7983d4038237c751d51438fa67c0ab608bf13c0ca6aff0151c400a6aca52db` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
@@ -47,6 +48,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | ERCOT nowcast v2 | P4E, P4-paper | `816ab8652eb46a59ce38f4f2f28e63e6926461b811b939c7949df4dd3dad48d9` |
 | ERCOT nowcast v2r (v2's recipe refitted on days to 2026-08-27, D-060) | P5-paper | `6838c7d46a25763c21b3ca384888dfa2dead58daced8136ef42c568087be14a3` |
 | ERCOT nowcast v3, first fit (days to 2026-08-27, D-062); later scheduled fits are hashed in a private append-only log before they serve | P6-paper | `6cca46db3196074fc70798c0bf6929b15807fa66f29bc0bed4ece9cbcd090e69` |
+| ERCOT nowcast v4, first fit (days to 2026-08-27, D-064); later scheduled fits are hashed in a private append-only log before they serve | P7-paper | `d99668c97be48d438f1450c2c74e03ae3c4b278871b3cda076f8a87895cad84e` |
 | Snow nowcast v1 | P4S-T, P4S-paper secondary arm | `78867cd2f1abd34c34dbf344f59ee4fd14eb39d6c99c16422c6e87294f012b93` |
 | Snow nowcast v1.1 | P4S-paper primary | `d7c816dce2915a83126572ae2ce4a2822918c1daeaf36405ad56f9c574080c64` |
 
