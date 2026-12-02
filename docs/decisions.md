@@ -664,9 +664,9 @@ is logged with the result: a bulletin element changed units between NBM versions
 in September 2020, and the earlier values were put on the later unit. Eighteen
 candidates have now been tried in six rounds on the same test days and three
 have passed; the last ten produced one pass. Further rounds on these days with
-the inputs on disk would mostly add multiple-testing risk, so the model work
-pauses here unless new information is added (more of ERCOT's forecast postings,
-or a second weather model), and the evidence is left to the registered paper
-arms. For this round the forecast parser learned to keep the weather-zone columns
+the inputs on disk would mostly add multiple-testing risk. The next model work
+is therefore on new information (more of ERCOT's forecast postings, or a second
+weather model), not on more features from the same inputs, and the evidence
+against the market comes from the registered paper arms. For this round the forecast parser learned to keep the weather-zone columns
 of NP3-565-CD (`forecast_wz_hourly.parquet`, `pmw ercot-build --extras`). No
 order is authorised by this entry.
