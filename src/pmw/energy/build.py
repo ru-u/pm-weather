@@ -16,6 +16,8 @@ Outputs under data/interim/ercot/:
                              flagged model, which is what P3A uses
   forecast_hourly.parquet    hourly SystemTotal of the in-use model, per posting, for the
                              posting day and the next day only
+  forecast_spread_hourly.parquet  per posting and hour (same two days): number of models,
+                             their mean and population std of SystemTotal
   wz_hourly_load.parquet     hourly load of the eight weather zones (NP6-345-CD), from the
                              first complete posted version of each operating day
   dam_prices.parquet         day-ahead settlement point prices (NP4-190-CD) of hubs and
@@ -51,6 +53,7 @@ from pmw.energy.ercot import (
     MIN_POINTS_PER_HOUR,
     REAL_TIME_LOAD,
     WZN_ZONES,
+    ForecastHour,
     LoadHour,
     daily_peak,
     expected_hours,
@@ -184,9 +187,44 @@ def build_actuals(root: Path, out: Path, since: datetime | None = None) -> dict[
     }
 
 
+SPREAD_SCHEMA = pa.schema(
+    [
+        ("doc_id", pa.int64()),
+        ("post_utc", pa.timestamp("us", tz="UTC")),
+        ("delivery_day", pa.date32()),
+        ("hour_ending", pa.int64()),
+        ("repeated", pa.bool_()),
+        ("model_n", pa.int64()),
+        ("model_mean", pa.float64()),
+        ("model_std", pa.float64()),
+    ]
+)
+
+
+def model_spread_rows(doc: Doc, rows: list[ForecastHour], post_day: date) -> list[dict[str, Any]]:
+    """Per hour of the posting day and the next: how many models gave a SystemTotal, their
+    mean and their population standard deviation (every model in the posting, in use or not)."""
+    by: dict[tuple[date, int, bool], list[float]] = defaultdict(list)
+    for r in rows:
+        if r.system_total is not None and 0 <= (r.delivery_day - post_day).days <= 1:
+            by[(r.delivery_day, r.hour_ending, r.repeated)].append(float(r.system_total))
+    out = []
+    for (day, he, rep), v in sorted(by.items()):
+        m = sum(v) / len(v)
+        out.append(
+            {
+                "doc_id": doc.doc_id, "post_utc": doc.post_utc, "delivery_day": day,
+                "hour_ending": he, "repeated": rep, "model_n": len(v), "model_mean": m,
+                "model_std": (sum((x - m) ** 2 for x in v) / len(v)) ** 0.5,
+            }
+        )  # fmt: skip
+    return out
+
+
 def build_forecasts(root: Path, out: Path, since: datetime | None = None) -> dict[str, Any]:
     docs = manifest_docs(root, LOAD_FORECAST_BY_WEATHER_ZONE, since)
     peaks_rows, hourly_rows = [], []
+    spread_rows: list[dict[str, Any]] = []
     bad = 0
     headers: defaultdict[str, int] = defaultdict(int)
     for d in docs:
@@ -221,6 +259,7 @@ def build_forecasts(root: Path, out: Path, since: datetime | None = None) -> dic
                 }
             )
         post_day = d.post_utc.astimezone(CENTRAL).date()
+        spread_rows.extend(model_spread_rows(d, rows, post_day))
         for r in rows:
             # Hourly detail only for the posting day and the next (the trading horizon).
             if r.in_use and 0 <= (r.delivery_day - post_day).days <= 1:
@@ -238,6 +277,10 @@ def build_forecasts(root: Path, out: Path, since: datetime | None = None) -> dic
     out.mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pylist(peaks_rows), out / "forecast_peaks.parquet")
     pq.write_table(pa.Table.from_pylist(hourly_rows), out / "forecast_hourly.parquet")
+    pq.write_table(
+        pa.Table.from_pylist(spread_rows, schema=SPREAD_SCHEMA),
+        out / "forecast_spread_hourly.parquet",
+    )
     return {
         "documents": len(docs),
         "unreadable": bad,

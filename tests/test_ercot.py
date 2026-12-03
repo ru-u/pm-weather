@@ -403,6 +403,28 @@ def test_real_np3_565_forecast():
     assert all(D(30000) < v < D(90000) for v in peaks.values())
 
 
+def test_real_np3_565_model_spread():
+    import statistics
+
+    from pmw.energy.build import Doc, model_spread_rows
+    from pmw.energy.ercot import parse_load_forecast_csv
+
+    _, text = read_doc_csv((FIXTURES / "ercot_np3-565-cd_20261115T1930.zip").read_bytes())
+    rows = parse_load_forecast_csv(text)
+    doc = Doc(1, datetime(2026, 11, 16, 1, 30, tzinfo=UTC), FIXTURES / "unused")
+    out = model_spread_rows(doc, rows, date(2026, 11, 15))
+    # Posting day and the next only, 24 hours each, all eight models in every hour.
+    assert len(out) == 48
+    assert {r["delivery_day"] for r in out} == {date(2026, 11, 15), date(2026, 11, 16)}
+    assert all(r["model_n"] == 8 for r in out)
+    he17 = [r for r in rows if r.delivery_day == date(2026, 11, 16) and r.hour_ending == 17]
+    vals = [float(r.system_total) for r in he17 if r.system_total is not None]
+    got = next(r for r in out if r["delivery_day"] == date(2026, 11, 16) and r["hour_ending"] == 17)
+    assert got["model_mean"] == pytest.approx(statistics.fmean(vals))
+    assert got["model_std"] == pytest.approx(statistics.pstdev(vals))
+    assert 0 < got["model_std"] < 0.1 * got["model_mean"]
+
+
 def test_backfill_then_build_picks_first_complete_version(tmp_path, no_sleep):
     import pyarrow.parquet as pq
 
