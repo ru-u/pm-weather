@@ -733,3 +733,21 @@ seven rounds and three have passed. Together with D-065 this covers both the
 inputs on disk and the form of the model; the remaining model work is new
 information, starting with the hourly ERCOT forecast postings, which D-067 made
 safe to archive. No order is authorised by this entry.
+
+**D-069. ERCOT round 8: the full hourly forecast archive and a neural network
+challenger (2026-12-02, owner decision).** The owner asked for a deep-learning
+model and chose to pair it with new information rather than run it on the inputs
+already tested. Two steps. (1) `ercot-jobs` started 2026-12-02 on every posting
+of NP3-565-CD from June 2017 (`pmw ercot-backfill np3-565-cd 2017-06-01
+2026-12-01`, no hour filter; files already in the bucket are skipped), about
+4 GB more than the five daily slots kept since D-035. D-067 made this safe for
+every trained input. (2) Round 8's selection rule was written and committed
+before any round-8 fit or feature build (hash in `docs/commitments.md`). It
+names three candidates against v4's recipe in the same walk-forward: revision
+features from the hourly postings, a neural network that reads each day's
+hourly curves, and a fixed average of that network and v4. The network is tuned
+on years before the test period only, and its code is developed on days up to
+2023-12-31 before any test day is scored. Before any candidate runs, v4's rows
+rebuilt from the larger archive must equal the rows of its frozen fit. PyTorch
+is an optional extra of the private package; the paper image is unchanged. No
+order is authorised by this entry.
