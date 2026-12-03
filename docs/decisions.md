@@ -776,3 +776,21 @@ beside v4's. Twenty-five candidates have now been tried in eight rounds and
 four have passed; the interval corrects for this round's three only. This is
 evidence about the models, not about the market. No order is authorised by
 this entry.
+
+**D-071. ERCOT nowcast v5, first fit frozen (2026-12-03).** Rule 5 of round 8
+(D-070): v5 is fitted once on days to 2026-08-27 and tested only prospectively.
+v5 is the plain average of two parts. The first is v4's first fit, unchanged
+(its hash was published with D-064 and was checked again before this fit). The
+second is the neural network, fitted by v4's windows (train to 2025-08-27,
+calibrate on the year to 2026-08-27) on the rows of v4's first fit plus round
+8's hourly columns. The network is frozen as one array file (the weights of
+each seed, the scaling constants and the calibration shift; no pickled code
+object), whose bytes depend only on its contents, and its rows are kept
+beside it. Both hashes are in `docs/commitments.md`, published before any
+prospective day is scored. The fit was run twice from the same commit and gave
+the same bytes both times, and the frozen file reloaded gives the fitted
+quantiles back exactly. Before v5 can run as a paper arm, the network's
+forward pass is to be copied to NumPy and checked against the frozen weights
+(the paper image carries no PyTorch), its live inputs built and replayed
+against past decisions, and its paper arm registered and hashed. No order is
+authorised by this entry.

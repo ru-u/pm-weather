@@ -52,6 +52,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | ERCOT nowcast v2r (v2's recipe refitted on days to 2026-08-27, D-060) | P5-paper | `6838c7d46a25763c21b3ca384888dfa2dead58daced8136ef42c568087be14a3` |
 | ERCOT nowcast v3, first fit (days to 2026-08-27, D-062); later scheduled fits are hashed in a private append-only log before they serve | P6-paper | `6cca46db3196074fc70798c0bf6929b15807fa66f29bc0bed4ece9cbcd090e69` |
 | ERCOT nowcast v4, first fit (days to 2026-08-27, D-064); later scheduled fits are hashed in a private append-only log before they serve | P7-paper | `d99668c97be48d438f1450c2c74e03ae3c4b278871b3cda076f8a87895cad84e` |
+| ERCOT nowcast v5, first fit (days to 2026-08-27, D-071): the average of v4's first fit (above) and a network frozen as one array file; later scheduled fits are hashed in a private append-only log before they serve | v5 paper arm (to be registered) | array file `9a654137a112f075fdc9f6c457ae6188f1bd2f050986fe6eb1a0ec0ddb0ee395`; its rows `cb07a21227ca3f5d0be7ffa4ba71e9f3d7db33e60740f2f9dd3ae170be8aea11` |
 | Snow nowcast v1 | P4S-T, P4S-paper secondary arm | `78867cd2f1abd34c34dbf344f59ee4fd14eb39d6c99c16422c6e87294f012b93` |
 | Snow nowcast v1.1 | P4S-paper primary | `d7c816dce2915a83126572ae2ce4a2822918c1daeaf36405ad56f9c574080c64` |
 
