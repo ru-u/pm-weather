@@ -751,3 +751,28 @@ on years before the test period only, and its code is developed on days up to
 rebuilt from the larger archive must equal the rows of its frozen fit. PyTorch
 is an optional extra of the private package; the paper image is unchanged. No
 order is authorised by this entry.
+
+**D-070. ERCOT round 8: a blend of v4 and the neural network passes and becomes
+v5; one logged deviation (2026-12-03).** The full hourly archive of NP3-565-CD
+is on file (82,606 postings from June 2017, against 17,181 before), and the
+forecast tables were rebuilt from it. Rows of the postings already on file are
+identical in the new tables (`forecast_spread_hourly.parquet` is new: the
+number, mean and spread of ERCOT's load models per posting and hour).
+Deviation, by owner decision: the round's precondition failed on float rounding
+only. One of v4's columns rebuilt from the bigger tables differs from the
+frozen rows in 3,959 of 16,712 rows by at most 4.4e-16 (4 units in the last
+place), because pandas' grouped mean of the same six values rounds differently
+on a bigger table. Postings, rows and every other column are bit-identical,
+and v4's features in the round come from the frozen rows. The rule said stop;
+the owner chose to log it and run. The check that refitted v4 equals its saved
+rows stayed exact and passed. Result, against v4's recipe (Brier 0.06740) at
+the registered 98.33% level: the revision features from the hourly postings
+were slightly worse (by 0.0002, interval [-0.0004, +0.00002]); the network alone
+was not distinguishable (worse by 0.0005, interval [-0.0026, +0.0015]); their
+fixed average with v4 passed (better by 0.0016, interval [+0.0005, +0.0026],
+Brier 0.06584, better in 8 of 11 quarters). The average is v5. It is fitted once
+on days to 2026-08-27 and tested only prospectively as a registered paper arm
+beside v4's. Twenty-five candidates have now been tried in eight rounds and
+four have passed; the interval corrects for this round's three only. This is
+evidence about the models, not about the market. No order is authorised by
+this entry.
