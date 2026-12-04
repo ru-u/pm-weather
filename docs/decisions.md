@@ -823,3 +823,10 @@ refit date. The replay computed no outcome, score or P&L of v5 for any day after
 2026-08-27. The frozen v2, the P4-paper rule and the earlier arms are unchanged,
 so D-055's condition holds. The arm's deployment and first sample day are
 recorded below when it is deployed. No order is authorised by this entry.
+
+- 2026-12-04: the paper service was redeployed at 01:03 UTC from private commit
+  `3d5b7c6`, with the image's public package pinned to `a2eabb2`. The build was
+  first run in an environment made the way the image is: no PyTorch, every
+  arm's model on in a replay of a past decision, and the same v5 probabilities
+  as the development environment. P8-paper's sample starts with operating day
+  2026-12-04. The service still holds no Kalshi key and no pilot flag.
