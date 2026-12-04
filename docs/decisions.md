@@ -794,3 +794,32 @@ forward pass is to be copied to NumPy and checked against the frozen weights
 (the paper image carries no PyTorch), its live inputs built and replayed
 against past decisions, and its paper arm registered and hashed. No order is
 authorised by this entry.
+
+**D-072. ERCOT nowcast v5 registered as a paper arm (P8-paper) (2026-12-04).**
+The three steps D-071 named are done:
+
+- **The network's forward pass is copied to NumPy.** On every row the network
+  was fitted on, it matches the PyTorch model within 1.1e-7 in the predicted
+  log ratio. The paper image needs no new dependency.
+- **The live inputs are built from what is public before each decision time.**
+  The posting archive the service already syncs gives the forecast inputs, the
+  ERCOT dashboard gives load so far and the previous day's load, and the
+  bulletin snapshots give the weather. The archived load report used in
+  training is a 2-day report and never holds those two days live, so the
+  dashboard stands in for it, as it already does for v2's intraday features.
+- **A replay of the 63 paper decisions of 2026-11-18 to 2026-12-03 found every
+  input** at each decision that had a quotable book. The v4 arm's stored
+  probabilities came back exactly, so the replay saw what the service saw.
+  Building the load inputs from the dashboard rather than the archive moved v5's
+  probabilities by at most 0.005. The live weather bulletins were identical to
+  the archived ones used in training.
+
+P8-paper registers v5 as one more paper arm. It takes P7-paper's rule, decision
+times and scoring date, and a bar for seven arms beside the primary. It is
+committed in `docs/commitments.md` before the arm is deployed. v5 is refitted on
+v4's dates. Each fit of the network is hashed in a private append-only log
+before it serves, and v4's half is only ever paired with the network of its own
+refit date. The replay computed no outcome, score or P&L of v5 for any day after
+2026-08-27. The frozen v2, the P4-paper rule and the earlier arms are unchanged,
+so D-055's condition holds. The arm's deployment and first sample day are
+recorded below when it is deployed. No order is authorised by this entry.

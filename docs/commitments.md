@@ -31,6 +31,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | ERCOT model round 7, selection rule | 2026-12-02, committed before any round-7 fit (private commit `a69d715`); this hash was published before any fit | 2026-12-02 (run once) | `70e6589b8867c1bf49c7810451be1478f15a8d1879f9d615b2502a44eb14c532` |
 | ERCOT model round 8, selection rule (D-069) | 2026-12-02, committed before any round-8 fit or feature build (private commit `aa80065`); this hash was published before any fit | once, after the hourly archive download ends | `61c252ca724e0f1f030b03bc3e1071f2fe0194f180d6eddb66fbc46f6c776f0b` |
 | P7-paper (ERCOT nowcast v4 as a paper arm, D-064) | 2026-12-02, before the arm was deployed | with P4-paper, on or after 2027-10-15 | `4d944c5c4fad8b61b9df2037d795d39b398ec71fd3d7c5cfbe43251a730d5add` |
+| P8-paper (ERCOT nowcast v5 as a paper arm, D-072) | 2026-12-04, before the arm was deployed (private commit `08b3d0a`) | with P4-paper, on or after 2027-10-15 | `7315627164e52af01c7b8276f9e5314968100835339ba374dcc0909ddd53946b` |
 | PP (a paper study of ERCOT order books late in the operating day) | 2026-12-01, before any book later than the paper trader's decision times was joined to an outcome | once, on or after 2027-02-07 | `8e7983d4038237c751d51438fa67c0ab608bf13c0ca6aff0151c400a6aca52db` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
