@@ -487,6 +487,12 @@ to 2027-04-30, on books logged every 5 minutes. Evaluated once, on or after
 - **P4S-T, run 2026-11-17 14:27 UTC: CONFIRMED.** D = Brier(composite) −
   Brier(model) = +0.0081 [+0.0057, +0.0109] (the frozen nowcast was more
   accurate than the composite). Details private until P4S-paper is evaluated.
+- **T1, run 2026-12-16: NO-GO.** A private study of daily-high temperature
+  markets on Kalshi and Polymarket (D-073), 682 station-days at 8 stations,
+  2026-09-16 to 2026-12-15. Its registered Kalshi trade lost 5.6c per contract
+  [-9.3c, -2.0c] on 458 trades, and Kalshi's price was more accurate than the
+  signal (D = -0.017 [-0.023, -0.012]). Settlement replication: Polymarket
+  682/682, Kalshi 4,090/4,092. Dropped.
 
 ## Deviations
 
