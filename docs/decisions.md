@@ -830,3 +830,15 @@ recorded below when it is deployed. No order is authorised by this entry.
   arm's model on in a replay of a past decision, and the same v5 probabilities
   as the development environment. P8-paper's sample starts with operating day
   2026-12-04. The service still holds no Kalshi key and no pilot flag.
+
+**D-073. Daily-high temperature markets: study T1 registered (2026-12-16).**
+Kalshi lists daily-high temperature markets for many US cities, and Polymarket
+lists them for about 46 cities worldwide. A separate research session tested
+Polymarket's daily highs against a public day-ahead forecast, the observed
+running maximum and an intraday nowcast over 2026-12-05 to 12-15, and the market
+was more accurate than all three. That matches P2A and P3A, so a public-forecast
+model is not tried again here. T1 asks a different question about these
+markets. Its text is private (D-053). Its sha256 is in `docs/commitments.md`, published
+before any price of its sample was downloaded. It is run once, and its result
+is recorded under Results in `docs/preregistration.md`. Paper only: no order is
+authorised by this entry.
