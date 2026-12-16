@@ -34,6 +34,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | P8-paper (ERCOT nowcast v5 as a paper arm, D-072) | 2026-12-04, before the arm was deployed (private commit `08b3d0a`) | with P4-paper, on or after 2027-10-15 | `7315627164e52af01c7b8276f9e5314968100835339ba374dcc0909ddd53946b` |
 | T1 (a study of daily-high temperature markets on Kalshi and Polymarket, D-073) | 2026-12-16 17:45 UTC, before any price of the sample was downloaded (private commit `b2d123e`) | once, after the price download | `3d71f096e348d32853640bf4f5336f612df6de7c9321e53b345df3b70c69668f` |
 | T1 implementation clarifications | 2026-12-16, before any price was joined to an outcome (private commit `f8a1179`) | with T1 | `7d8c065875b4843a9859e4970c50e55045c2f0a3d6615086947443dc47049378` |
+| T1 implementation clarifications, part 2 | 2026-12-16, before any price was joined to an outcome (private commit `c5f5f4d`) | with T1 | `933648eef01ff8554ebd51b13bffb097ed98f78ec19d103bf540e670de1b3811` |
 | PP (a paper study of ERCOT order books late in the operating day) | 2026-12-01, before any book later than the paper trader's decision times was joined to an outcome | once, on or after 2027-02-07 | `8e7983d4038237c751d51438fa67c0ab608bf13c0ca6aff0151c400a6aca52db` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
