@@ -842,3 +842,19 @@ markets. Its text is private (D-053). Its sha256 is in `docs/commitments.md`, pu
 before any price of its sample was downloaded. It is run once, and its result
 is recorded under Results in `docs/preregistration.md`. Paper only: no order is
 authorised by this entry.
+
+**D-074. `ercot-live`: an ERCOT outage no longer fails every run (2026-12-17).**
+From 13:37 UTC on 2026-12-17 ERCOT's archive API timed out on every call to
+`/archive/np3-565-cd` (6 attempts of 60 s each). Each `ercot-live` run then exited
+1, and Railway sent a crash email every 30 minutes. NP3-565-CD is the first
+archive in the loop, so the failure also skipped NP3-910-ER and NP6-346-CD. The
+dashboard, NBH and incentives parts kept saving. Two changes, in
+`pmw.energy.live.refresh_archives`: each archive is refreshed on its own, and a
+failure caused by ERCOT being unavailable (timeouts, dropped connections, 5xx,
+429, after the client's retries) is recorded as `degraded` and the run exits 0.
+The outage start is kept in `live/ercot/archives_outage.json`. When an outage
+reaches 6 hours the run exits 1 once (one email per outage), and the file is
+removed on the first full success. Any other archive failure (a parse error, 401
+or 403, a bucket error) still fails every run. Each run looks 1 to 3 days back, so
+the first run after an outage catches up; a longer outage is filled with
+`ercot-jobs` backfill. Data collection and features are unchanged.

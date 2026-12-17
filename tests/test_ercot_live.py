@@ -158,3 +158,78 @@ def test_dashboard_points_mark_the_repeated_fall_back_hour():
     a, b = live.dashboard_points([snap])
     assert (a["hour_ending"], a["repeated"]) == (2, False)
     assert (b["hour_ending"], b["repeated"]) == (2, True)
+
+
+def _stub_backfill(monkeypatch, fail: dict[str, Exception]):
+    from pmw.energy import jobs
+
+    calls: list[str] = []
+
+    def fake(client, storage, emil, start, end, post_hours=None):
+        calls.append(emil)
+        if emil in fail:
+            raise fail[emil]
+        return {"listed": 1}
+
+    monkeypatch.setattr(jobs, "backfill", fake)
+    return calls
+
+
+def test_archive_outage_is_degraded_and_reported_once_after_six_hours(tmp_path, monkeypatch):
+    from datetime import timedelta
+
+    st = Storage.local(tmp_path)
+    timeout = httpx.ReadTimeout("The read operation timed out")
+    calls = _stub_backfill(monkeypatch, {"np3-565-cd": timeout})
+    day = date(2026, 11, 16)
+
+    first = live.refresh_archives(None, st, day, NOW)
+    assert calls == ["np3-565-cd", "np3-910-er", "np6-346-cd"]  # one failure skips nothing
+    assert first["np3-910-er"] == {"listed": 1} and "failed" in first["np3-565-cd"]
+    assert "degraded" in first and "error" not in first
+
+    assert "error" not in live.refresh_archives(None, st, day, NOW + timedelta(hours=5))
+    alert = live.refresh_archives(None, st, day, NOW + timedelta(hours=6))
+    assert "error" in alert and "degraded" in alert
+    later = live.refresh_archives(None, st, day, NOW + timedelta(hours=7))
+    assert "error" not in later and "degraded" in later
+
+    _stub_backfill(monkeypatch, {})
+    back = live.refresh_archives(None, st, day, NOW + timedelta(hours=8))
+    assert "degraded" not in back and not st.exists(live.ARCHIVES_OUTAGE_STATE)
+
+
+def test_archive_failure_that_is_not_an_outage_is_an_error_every_run(tmp_path, monkeypatch):
+    from pmw.energy.ercot import ErcotError
+
+    st = Storage.local(tmp_path)
+    _stub_backfill(monkeypatch, {"np6-346-cd": ErcotError(403, "/archive/np6-346-cd", "no")})
+    for _ in range(2):
+        out = live.refresh_archives(None, st, date(2026, 11, 16), NOW)
+        assert "error" in out and "degraded" not in out
+
+
+def test_upstream_unavailable_covers_timeouts_5xx_and_429_only():
+    from pmw.energy.ercot import ErcotError
+
+    assert live.upstream_unavailable(httpx.ReadTimeout("t"))
+    assert live.upstream_unavailable(httpx.ConnectError("c"))
+    assert live.upstream_unavailable(ErcotError(503, "/p", ""))
+    assert live.upstream_unavailable(ErcotError(429, "/p", ""))
+    assert not live.upstream_unavailable(ErcotError(401, "/p", ""))
+    assert not live.upstream_unavailable(ValueError("bad csv"))
+    assert not live.upstream_unavailable(OSError("bucket 408"))
+
+
+def test_run_once_with_degraded_archives_is_ok(tmp_path, monkeypatch):
+    _stub_backfill(monkeypatch, {"np3-565-cd": httpx.ReadTimeout("t")})
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if "ercot.com" in req.url.host:
+            return httpx.Response(200, json=_dash())
+        return httpx.Response(200, json={"incentive_programs": [], "next_cursor": ""})
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    st = Storage.local(tmp_path)
+    s = live.run_once(st, NOW, ["KIAH"], object(), http=http, nbh_transport=_nbh_transport([]))
+    assert s["ok"] is True and s["degraded"] == ["archives"]

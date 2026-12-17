@@ -131,6 +131,9 @@ the deploy fixes a logging bug.
 - **Cron runs that fail.** A cron service is shown as Crashed, and Railway sends a
   "deployment failed" notification, when one run exits with an error. The next
   scheduled run still starts. Check that deployment's logs before redeploying.
+  An ERCOT outage on the archive step is not a failure (D-074): the run logs
+  `degraded` and exits 0, and exits 1 once when the outage reaches 6 hours. The
+  outage start is in `live/ercot/archives_outage.json`.
 - **Cost.** `railway usage projects` after 48 hours, against the estimate below.
 
 ## Backups

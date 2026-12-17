@@ -11,6 +11,7 @@ Each run:
      every NP3-565-CD forecast posting of today and yesterday, plus NP3-910-ER
      real-time load and NP6-346-CD actuals of the last three days. Same paths as
      the history backfill, so `make pull-data PREFIX=raw/ercot` picks them up.
+     An ERCOT outage marks the run degraded, not failed (D-074).
   4. Kalshi incentive programs (public), active and upcoming, once per UTC day.
 
 Only step 3 needs credentials; the run skips it when none are configured.
@@ -201,12 +202,65 @@ def snapshot_nbh(
 LIVE_ARCHIVES = (("np3-565-cd", 1), ("np3-910-er", 3), ("np6-346-cd", 3))  # (EMIL, days back)
 
 
-def refresh_archives(client: Any, storage: Storage, today_ct: date) -> dict[str, Any]:
+ARCHIVES_OUTAGE_STATE = f"{LIVE_ROOT}/archives_outage.json"
+ARCHIVES_OUTAGE_ALERT_AFTER = timedelta(hours=6)
+
+
+def upstream_unavailable(exc: BaseException) -> bool:
+    """ERCOT itself not answering after the client's retries: timeouts, dropped
+    connections, 5xx and 429. Our own bugs, bad responses and bucket errors are not."""
+    from pmw.energy.ercot import ErcotError
+
+    if isinstance(exc, httpx.TransportError):
+        return True
+    return isinstance(exc, ErcotError) and (exc.status >= 500 or exc.status == 429)
+
+
+def refresh_archives(
+    client: Any, storage: Storage, today_ct: date, now: datetime
+) -> dict[str, Any]:
+    """Each archive on its own, so one slow ERCOT endpoint does not hold back the others.
+
+    An ERCOT outage is recorded as `degraded`, not as an error, so the cron run does
+    not exit 1 every 30 minutes while it lasts (D-074). The run exits 1 once, when the
+    outage reaches ARCHIVES_OUTAGE_ALERT_AFTER. Each run looks days back, so the first
+    run after the outage catches up. Any other failure is an error on every run.
+    """
     from pmw.energy.jobs import backfill
 
-    out = {}
+    out: dict[str, Any] = {}
+    failed: dict[str, BaseException] = {}
     for emil, back in LIVE_ARCHIVES:
-        out[emil] = backfill(client, storage, emil, today_ct - timedelta(days=back), today_ct)
+        try:
+            out[emil] = backfill(client, storage, emil, today_ct - timedelta(days=back), today_ct)
+        except Exception as exc:
+            log.exception("archive %s failed", emil)
+            out[emil] = {"failed": f"{type(exc).__name__}: {exc}"}
+            failed[emil] = exc
+
+    state = (
+        json.loads(storage.read_bytes(ARCHIVES_OUTAGE_STATE))
+        if storage.exists(ARCHIVES_OUTAGE_STATE)
+        else None
+    )
+    if not failed:
+        if state is not None:
+            log.info("ERCOT archives back after outage since %s", state["since"])
+            storage.delete(ARCHIVES_OUTAGE_STATE)
+        return out
+    if not all(upstream_unavailable(e) for e in failed.values()):
+        out["error"] = "archive failure not caused by ERCOT being unavailable: " + ", ".join(failed)
+        return out
+
+    state = state or {"since": now.isoformat(), "alerted": False}
+    since = datetime.fromisoformat(state["since"])
+    out["degraded"] = (
+        f"ERCOT unavailable for {', '.join(failed)}; outage since {since:%Y-%m-%d %H:%M}Z"
+    )
+    if not state["alerted"] and now - since >= ARCHIVES_OUTAGE_ALERT_AFTER:
+        state["alerted"] = True
+        out["error"] = f"ERCOT archives unavailable for {now - since} (reported once per outage)"
+    storage.write_bytes(ARCHIVES_OUTAGE_STATE, json.dumps(state).encode())
     return out
 
 
@@ -277,7 +331,7 @@ def run_once(
     ]
     if ercot_client is not None:
         today_ct = now.astimezone(ZoneInfo("America/Chicago")).date()
-        parts.append(("archives", partial(refresh_archives, ercot_client, storage, today_ct)))
+        parts.append(("archives", partial(refresh_archives, ercot_client, storage, today_ct, now)))
     else:
         summary["archives"] = {"skipped": "no ERCOT credentials on this service"}
     for name, fn in parts:
@@ -291,4 +345,7 @@ def run_once(
     path = f"{LIVE_ROOT}/runs/{now:%Y/%m/%d}/{now:%H%M%S}Z.json"
     with_retry(partial(storage.write_bytes, path, json.dumps(summary, default=str).encode()), path)
     summary["ok"] = not any(isinstance(v, dict) and "error" in v for v in summary.values())
+    degraded = [k for k, v in summary.items() if isinstance(v, dict) and "degraded" in v]
+    if degraded:
+        summary["degraded"] = degraded
     return summary
