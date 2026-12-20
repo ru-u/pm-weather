@@ -876,3 +876,15 @@ dry run with no price loaded) are hashed in the same way before it runs. It is
 run once, and its result is recorded under Results in `docs/preregistration.md`.
 P8-paper and the other paper arms are unchanged. Paper only: no order is
 authorised by this entry.
+
+**D-076. C1 is GO (2026-12-20).** C1 (D-075) was run once on 2026-12-20, after its
+registration and its implementation clarifications were hashed and published.
+It passed every condition of its registered rule, narrowly: +13.0c per contract
+after fees on 60 trades on 32 operating days, interval [+0.5c, +27.3c], above a
+model-free rule by +13.7c [+0.1c, +29.8c]. Both price regimes were positive.
+Settlement replication was 1,695 of 1,695, and the leakage checks 0 / 0 / 0. As
+registered, the rule is next registered as a prospective paper arm on live
+books, with an evaluation date months away. The result goes to the owner, who
+decides whether it is enough for a tiny pilot. The registered paper arms and
+their rules are unchanged. Details private (D-053). No order is authorised by
+this entry.

@@ -493,6 +493,13 @@ to 2027-04-30, on books logged every 5 minutes. Evaluated once, on or after
   [-9.3c, -2.0c] on 458 trades, and Kalshi's price was more accurate than the
   signal (D = -0.017 [-0.023, -0.012]). Settlement replication: Polymarket
   682/682, Kalshi 4,090/4,092. Dropped.
+- **C1, run 2026-12-20: GO.** A private study of ERCOT nowcast v5 (D-075) on
+  operating days 2026-08-28 to 2026-12-03, which v5 had never been scored on
+  (1,695 settled markets, all reproduced; 2,024 observations). Its registered
+  rule made +13.0c per contract after fees on 60 trades [+0.5c, +27.3c], and
+  beat a model-free rule by +13.7c [+0.1c, +29.8c]. The effect is at the edge of
+  detection, and at displayed depth its size is small. Details private until the
+  prospective paper test registered next is evaluated.
 
 ## Deviations
 
