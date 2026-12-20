@@ -914,3 +914,25 @@ Kalshi's demo exchange, and run in an environment built like the paper image
 (D-063). Approval then is a separate entry whose first line contains "Live",
 "approved" and "pilot", naming the deployed private commit. The 2026-12-01 pilot
 rules stay unused. No order is authorised by this entry.
+
+**D-079. Live trading approved: ERCOT pilot 2, step 1 (2026-12-20, owner decision).**
+I approve pilot 2: C1's rule (D-076) as real orders beside P9-paper (D-077), under
+its frozen rules (sha256 `274e10a5...`, D-078) as amended by amendment 1 (sha256
+`c3d2ed6d...`, in `docs/commitments.md`). This entry covers step 1 only: series
+KXTXERCOTPEAKD, the primary decision times, at most 20 contracts per order and
+per market, $40 at risk per event, $100 at risk open, 8 orders per UTC day, a
+pessimistic loss stop of -$150 counted from the pilot's first order, client order
+ids starting `pmwe-pilot2-`, ending 2027-03-31. Steps 2 and 3 each need their own
+entry. The rules' section 6 is done with two deviations, recorded in the
+amendment: the demo exchange run is replaced by the real exchange (no demo key
+exists and the demo exchange has no ERCOT books, as for D-057), so the first live
+decision is the end to end run; and the image check used an in-memory exchange.
+That check, in a venv built like the image, found and fixed one bug before any
+order. The pilot's 36 intents on 2026-12-04 to 2026-12-19 equal P9-paper's sized
+trades. Code: private commit `b5a3f42`; the deployed commit changes only the
+pinned public commit in the image. It runs on `paper-ercot` alone, the only
+service given the production key. The cash comes from the account's default
+sub-exchange, where these markets trade; no money is moved for step 1. The
+2026-12-01 pilot rules stay unused. Written into this file by Claude Code on the
+owner's explicit instruction in session ("the pilot has my go", 2026-12-19;
+"Can we just use real keys for the run?", 2026-12-20).
