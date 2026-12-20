@@ -858,3 +858,21 @@ removed on the first full success. Any other archive failure (a parse error, 401
 or 403, a bucket error) still fails every run. Each run looks 1 to 3 days back, so
 the first run after an outage catches up; a longer outage is filled with
 `ercot-jobs` backfill. Data collection and features are unchanged.
+
+**D-075. ERCOT nowcast v5: study C1 registered (2026-12-19, owner decision).**
+P8-paper scores v5 against the market on or after 2027-10-15, and the owner did
+not want to wait that long for a first answer. v5 was fitted on days to
+2026-08-27 and its paper sample starts with operating day 2026-12-04 (D-071,
+D-072), so operating days 2026-08-28 to 2026-12-03 are days on which v5 has never
+been scored. Kalshi prices exist for them: hourly candles to 2026-11-13 (as in
+P4E) and logged books from 2026-11-14 (as in P4-paper). C1 asks whether v5 makes
+money after fees on those days when it is restricted to its most confident
+trades, and whether that is more than a rule with no model makes. The idea came
+from v5's paper fills since 2026-12-04, which are not in C1's sample and are
+never pooled with it; C1's text says so. Its text is private (D-053). Its sha256
+is in `docs/commitments.md`, published before any price of its sample was joined
+to a v5 probability or an outcome. Its implementation clarifications (code and a
+dry run with no price loaded) are hashed in the same way before it runs. It is
+run once, and its result is recorded under Results in `docs/preregistration.md`.
+P8-paper and the other paper arms are unchanged. Paper only: no order is
+authorised by this entry.
