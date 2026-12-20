@@ -888,3 +888,16 @@ books, with an evaluation date months away. The result goes to the owner, who
 decides whether it is enough for a tiny pilot. The registered paper arms and
 their rules are unchanged. Details private (D-053). No order is authorised by
 this entry.
+
+**D-077. P9-paper registered: C1's rule as a prospective paper arm (2026-12-20,
+owner decision).** As C1 registered for a GO (D-076), its rule is now tested
+prospectively on live books, operating days 2026-12-20 to 2027-03-31, scored once
+on or after 2027-04-15. The paper service is not changed or redeployed. The arm
+is computed from the observations and books the v5 arm (P8-paper) already saves
+at each decision, by a private command that also shows the running record. Days
+already seen (C1's sample and 2026-12-04 to 2026-12-19) are not in the sample.
+Its text is private (D-053). Its sha256 is in `docs/commitments.md`, published
+before operating day 2026-12-20 began. The owner also chose to draft a tiny live
+pilot of the same rule. That needs its own registered rules and the owner's
+written approval in this file before any order. Its orders are never part of
+P9-paper's record. No order is authorised by this entry.
