@@ -901,3 +901,16 @@ before operating day 2026-12-20 began. The owner also chose to draft a tiny live
 pilot of the same rule. That needs its own registered rules and the owner's
 written approval in this file before any order. Its orders are never part of
 P9-paper's record. No order is authorised by this entry.
+
+**D-078. ERCOT pilot 2: rules frozen; not yet approved (2026-12-20, owner
+decision).** The owner chose to run a small live test of C1's rule beside
+P9-paper (D-077), mainly to learn whether real orders fill at the depth the paper
+record assumes. Its rules are private (D-053). They set caps in code, a
+pessimistic loss stop counted from the exchange's own records, a kill switch and
+an end date of 2027-03-31. Their sha256 is in `docs/commitments.md`, published
+before any approval entry or order. Before approval: the order code is switched
+to this rule and tested against P9-paper's computation, run end to end on
+Kalshi's demo exchange, and run in an environment built like the paper image
+(D-063). Approval then is a separate entry whose first line contains "Live",
+"approved" and "pilot", naming the deployed private commit. The 2026-12-01 pilot
+rules stay unused. No order is authorised by this entry.

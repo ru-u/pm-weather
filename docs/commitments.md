@@ -38,6 +38,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | C1 (ERCOT nowcast v5 on days it was never scored on, restricted to its most confident trades, D-075) | 2026-12-19, approved by the owner, before any price of the sample was joined to a v5 probability or an outcome (private commit `8ec27a4`) | once, after its implementation clarifications are hashed | `6d648f24d05bdf3c866d54af121909679dc43334ab43a758c192684d01d2a60d` |
 | C1 implementation clarifications | 2026-12-20, before any price of the sample was loaded (private commit `54a5adf`) | with C1 | `e8075f2d04c6e9bb1ae52bf753e914d5877b80ae750193b27e23f43e7d18c96c` |
 | P9-paper (C1's rule as a prospective paper arm, D-077) | 2026-12-20 03:52 UTC, before its first operating day (2026-12-20) began (private commit `b6dcf49`) | once, on or after 2027-04-15 | `09827ead0d4ebc98419f286523cdb79ef6069dec11455074a548f6aad132ae89` |
+| ERCOT pilot 2 rules (C1's rule live, capped; D-078) | 2026-12-20, before any approval entry or pilot order (private commit `921d9ce`) | reported weekly; ends 2027-03-31 | `274e10a53ba58713a7605da11aaf34f5ce15032f8b82c914e4d015256aa40649` |
 | PP (a paper study of ERCOT order books late in the operating day) | 2026-12-01, before any book later than the paper trader's decision times was joined to an outcome | once, on or after 2027-02-07 | `8e7983d4038237c751d51438fa67c0ab608bf13c0ca6aff0151c400a6aca52db` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
