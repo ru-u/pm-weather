@@ -36,6 +36,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | T1 implementation clarifications | 2026-12-16, before any price was joined to an outcome (private commit `f8a1179`) | with T1 | `7d8c065875b4843a9859e4970c50e55045c2f0a3d6615086947443dc47049378` |
 | T1 implementation clarifications, part 2 | 2026-12-16, before any price was joined to an outcome (private commit `c5f5f4d`) | with T1 | `933648eef01ff8554ebd51b13bffb097ed98f78ec19d103bf540e670de1b3811` |
 | C1 (ERCOT nowcast v5 on days it was never scored on, restricted to its most confident trades, D-075) | 2026-12-19, approved by the owner, before any price of the sample was joined to a v5 probability or an outcome (private commit `8ec27a4`) | once, after its implementation clarifications are hashed | `6d648f24d05bdf3c866d54af121909679dc43334ab43a758c192684d01d2a60d` |
+| C1 implementation clarifications | 2026-12-20, before any price of the sample was loaded (private commit `54a5adf`) | with C1 | `e8075f2d04c6e9bb1ae52bf753e914d5877b80ae750193b27e23f43e7d18c96c` |
 | PP (a paper study of ERCOT order books late in the operating day) | 2026-12-01, before any book later than the paper trader's decision times was joined to an outcome | once, on or after 2027-02-07 | `8e7983d4038237c751d51438fa67c0ab608bf13c0ca6aff0151c400a6aca52db` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
