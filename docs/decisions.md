@@ -961,3 +961,19 @@ as D-079 was: unit tests for the new measure, and the image check on 2026-12-04 
 2026-12-19 gives the same 32 orders, all within the caps. Written into this file
 by Claude Code on the owner's explicit instruction in session ("have the pilot
 count only its numbers", 2026-12-21).
+
+**D-082. Backup sources for ASOS observations (2026-12-21, owner decision).** The
+Iowa Environmental Mesonet stopped answering on 2026-12-21 (from about 10:00 CT,
+from Railway and from the laptop). The ERCOT paper service reads station
+observations from it at every decision, and the arms that need them were skipped
+at 10:00 and 14:00 CT. `pmw.weather.asos.fetch_text_backed` now tries IEM first
+and, only if IEM fails, builds the same CSV from the Aviation Weather Center's
+METAR API, then from the NWS API. Checked against three IEM pulls the paper
+service saved (2026-12-17 to 2026-12-21, 9 stations, 544 reports): AWC gives the
+same reports with the same temperatures, none missing; NWS gives the same values
+but lacks 77 of the 544 reports, so it comes last. Details in
+`docs/data_sources.md`. The paper service records which source each decision
+used. A registered experiment that reads these observations treats a decision
+made with a backup source as a deviation, reported with its evaluation. Approved
+by the owner in session ("yes", 2026-12-21, to adding a backup source after
+checking it against IEM and logging the switch as a deviation).

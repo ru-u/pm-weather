@@ -186,6 +186,29 @@ Last reviewed: 2026-11-14.
   and `qmd/`. Use only if the text bulletins prove insufficient.
 - Live: NOMADS. Terms: public domain (NOAA Open Data).
 
+### ASOS station observations (METAR)
+
+- Primary: Iowa Environmental Mesonet, `cgi-bin/request/asos.py`
+  (`pmw.weather.asos`). Archive for training, live fetch for the paper service.
+  IEM's `tmpf` is whole deg F when the METAR has its tenths group, else the exact
+  conversion of the whole deg C group (2 to 4% of rows, mostly specials).
+- Backups, used only when IEM fails (`fetch_text_backed`, D-082), each giving
+  the same CSV:
+  1. Aviation Weather Center METAR API (`aviationweather.gov/api/data/metar`),
+     raw METARs, the last 7 days, one station per request (about 400 rows per
+     request at most). Read with IEM's temperature rule, it reproduced three
+     saved IEM live pulls (2026-12-17 to 2026-12-21, 9 stations) exactly: 544 of
+     544 reports, none missing, none extra.
+  2. NWS API (`api.weather.gov/stations/K.../observations`). It mixes METARs
+     with five-minute rows in whole deg C, and sometimes lacks the raw text or a
+     whole routine report. METAR rows only; an hour whose routine report is
+     missing takes the five-minute row within 5 minutes of it. On the same
+     pulls: every report both hold is identical, but 77 of 544 were missing.
+- On 2026-12-21 IEM did not answer from about 10:00 CT (from Railway and from
+  the laptop), which is why the backups exist.
+- Terms: IEM asks for modest, sequential use. AWC and NWS are public US
+  government services; NWS asks for a User-Agent naming the client.
+
 ### HRRR, GEFS, ECMWF open data, MRMS (not built yet)
 
 - Via Herbie, station points only, never full grids. Later phases.
