@@ -936,3 +936,11 @@ sub-exchange, where these markets trade; no money is moved for step 1. The
 2026-12-01 pilot rules stay unused. Written into this file by Claude Code on the
 owner's explicit instruction in session ("the pilot has my go", 2026-12-19;
 "Can we just use real keys for the run?", 2026-12-20).
+
+**D-080. ERCOT model round 9 registered (2026-12-21, owner decision).** A ninth
+round of challengers to the ERCOT nowcast, with candidates taken from an
+exploration of the current recipe's out-of-sample errors. Because that
+exploration chose them, the round is scored first on days it did not look at,
+and only a candidate that passes there goes further. Its rule is private (D-053);
+its sha256 is in `docs/commitments.md`, published before any round-9 fit. Nothing
+here touches v5, the pilot (D-079) or P9-paper (D-077).

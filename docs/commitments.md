@@ -40,6 +40,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | P9-paper (C1's rule as a prospective paper arm, D-077) | 2026-12-20 03:52 UTC, before its first operating day (2026-12-20) began (private commit `b6dcf49`) | once, on or after 2027-04-15 | `09827ead0d4ebc98419f286523cdb79ef6069dec11455074a548f6aad132ae89` |
 | ERCOT pilot 2 rules (C1's rule live, capped; D-078) | 2026-12-20, before any approval entry or pilot order (private commit `921d9ce`) | reported weekly; ends 2027-03-31 | `274e10a53ba58713a7605da11aaf34f5ce15032f8b82c914e4d015256aa40649` |
 | ERCOT pilot 2 amendment 1 (step-up schedule; section 6 as done; D-079) | 2026-12-20, before the approval entry and any pilot order (private commit `b5a3f42`) | each step needs its own entry | `c3d2ed6dc07a7d9840d0ff7decb2ead138ca27b9c92d470273418ae29a12229d` |
+| ERCOT model round 9, selection rule (D-080) | 2026-12-21, committed before any round-9 feature build, fit or score (private commit `71f2a99`); this hash was published before any fit | once | `2371c1c9a2621d141e061328c6006276fe9179a5e505668960f6b52bf9f32531` |
 | PP (a paper study of ERCOT order books late in the operating day) | 2026-12-01, before any book later than the paper trader's decision times was joined to an outcome | once, on or after 2027-02-07 | `8e7983d4038237c751d51438fa67c0ab608bf13c0ca6aff0151c400a6aca52db` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
