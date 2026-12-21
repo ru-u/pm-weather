@@ -944,3 +944,20 @@ exploration chose them, the round is scored first on days it did not look at,
 and only a candidate that passes there goes further. Its rule is private (D-053);
 its sha256 is in `docs/commitments.md`, published before any round-9 fit. Nothing
 here touches v5, the pilot (D-079) or P9-paper (D-077).
+
+**D-081. Live trading approved: ERCOT pilot 2, step 1, with amendment 2 (2026-12-21, owner decision).**
+The owner bought a position by hand in the series the pilot trades. The pilot's
+caps counted every position in the series, so that trade used up its room until
+it settled. Amendment 2 (sha256 in `docs/commitments.md`) makes the caps count
+only the pilot's own positions and orders, still rebuilt from the exchange's
+records by the pilot's client order ids, so a lost ledger file cannot hide one.
+The account's other positions are read only to stop the pilot buying the side
+opposite one of them (the exchange would net the two). Rules, caps, loss stop and
+end date are otherwise those of D-079, which this entry replaces as the pilot's
+approval. Code: private commit `c36e6be`; the deployed commit changes only the
+pinned public commit in the image. The same deployment also makes the paper
+record keep the model's probability for every strike (no rule reads it). Tested
+as D-079 was: unit tests for the new measure, and the image check on 2026-12-04 to
+2026-12-19 gives the same 32 orders, all within the caps. Written into this file
+by Claude Code on the owner's explicit instruction in session ("have the pilot
+count only its numbers", 2026-12-21).
