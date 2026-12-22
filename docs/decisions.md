@@ -977,3 +977,17 @@ used. A registered experiment that reads these observations treats a decision
 made with a backup source as a deviation, reported with its evaluation. Approved
 by the owner in session ("yes", 2026-12-21, to adding a backup source after
 checking it against IEM and logging the switch as a deviation).
+
+**D-083. ERCOT paper arms P10-paper registered (2026-12-21, owner decision).** A
+model from round 9 (D-080) and a variant of it are recorded as prospective paper
+arms: the ERCOT paper service records their probabilities beside v5's at every
+decision, after the registered arms and pilot 2 have run, and sends no order. The
+rule is private (D-053); its sha256 is in `docs/commitments.md`, published before
+the sample's first operating day (2026-12-22). It is scored once at a checkpoint
+on or after 2027-04-15 and finally on or after 2027-10-15. The paper service also
+syncs a month of telemetry and one more day of dashboard snapshots for these arms;
+the registered arms read what they read before. Pilot 2 (D-081) and P9-paper
+(D-077) are unchanged, and no model switch can happen without a new registered
+amendment and the owner's written approval. Deployed 2026-12-22 00:01 UTC from
+private commit `31549a3`. Approved by the owner in session ("I approve",
+2026-12-21).
