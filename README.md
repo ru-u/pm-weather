@@ -11,14 +11,16 @@ those probabilities with market prices using pre-registered tests, proper
 scoring rules and block-bootstrap intervals. Trades are simulated against the
 quoted side of the logged book after the exchange's fee.
 
-Status (2026-11-20): the logger has run since 2026-11-14. Five pre-registered
-experiments have run. In both direct tests of a free public forecast against
-the market, the market was more accurate. A frozen ERCOT nowcast came close to
-the market but did not beat it, and is now being paper traded and tested on
-live order books through September 2027. A snow nowcast beat the free baseline
-on a held-out winter and is being tested on live order books through April
-2027. The only real orders so far are a 1-contract smoke test of the order and
-fee code on 2026-11-19 (D-058); no strategy trades live.
+Status (2026-12-22): the logger has run since 2026-11-14. In both direct tests
+of a free public forecast against the market, the market was more accurate, and
+the first frozen ERCOT nowcast came close to the market but did not beat it. A
+later version (v5), restricted to its most confident trades on days it had never
+been scored on, made +13.0c per contract after fees on 60 trades (95% interval
++0.5c to +27.3c, study C1). That is one small sample at the edge of detection, so
+the same rule is now on trial twice: as a prospective paper test through March
+2027, and as a small live pilot with hard caps and a loss stop (D-081). A snow
+nowcast beat the free baseline on a held-out winter and is being tested on live
+order books through April 2027.
 
 ## Why these markets
 
@@ -112,6 +114,13 @@ text, not assumed).
   variance recalibration on a held-out year) and LightGBM quantile regression at
   23 levels with a split-conformal shift per level, sorted to remove crossing.
   (`src/pmw/models/ercot_peak.py`, `ercot_peak_v2.py`)
+- **ERCOT nowcast v5, blend.** The plain average of the latest version of the
+  LightGBM recipe (v4) and a PyTorch neural network that reads each day's hourly
+  curves, built on 82,606 ERCOT forecast postings since June 2017. Twenty-five
+  candidates were tried in eight walk-forward rounds (test days 2024-01-01 to
+  2026-08-27), each under a rule committed before any fit; four passed. The
+  blend beat v4 by 0.0016 Brier (98.33% interval [+0.0005, +0.0026], D-070). Its
+  recipe is private until its prospective tests are scored.
 - **Snow storm-window nowcast.** Combines observed snowfall so far, NBM and HRRR
   guidance for the rest of the window. Its features, model and parameters are
   kept private until its prospective test is scored (see the last section).
@@ -164,9 +173,10 @@ text, not assumed).
 Snow: 389 of 396 settled markets (monthly ladders in 11 cities back to 2021, and
 storm-window markets) reproduce Kalshi's result and none contradict it; the other
 7 belong to one Chicago event that Kalshi itself unwound. ERCOT: all 1,334
-settled daily-peak markets reproduce.
+settled daily-peak markets reproduce. A later run on ERCOT operating days
+2026-08-28 to 2026-12-03 reproduced 1,695 of 1,695.
 
-**Every registered accuracy comparison.** Each row compares a challenger with a
+**Registered accuracy comparisons, November 2026.** Each row compares a challenger with a
 baseline on the same rows; left of zero means the baseline was more accurate.
 
 ![Forest plot of Brier-score differences with 95% block-bootstrap intervals for every registered comparison](docs/findings/figures/registered_tests.png)
@@ -201,6 +211,22 @@ baseline on the same rows; left of zero means the baseline was more accurate.
 - **P2B and P4S-T (snow).** Recalibrating NBM from past winters does not help on
   a new winter, so NBM enters the snow model as is. The storm-window nowcast beat
   the NBM composite by 14% in Brier on a winter no model choice used.
+- **T1 (daily-high temperature, December).** A registered trade on Kalshi's
+  temperature markets lost 5.6c per contract [-9.3c, -2.0c] on 458 trades, and
+  Kalshi's price was more accurate than the signal. Dropped.
+- **C1 (ERCOT nowcast v5, confident trades only, December).** Registered before
+  any price was joined to a v5 probability, and run once on operating days
+  2026-08-28 to 2026-12-03, which v5 had never been scored on:
+
+  | C1, 60 trades on 32 operating days | Per contract, after fees | 95% interval |
+  | - | -: | - |
+  | Registered rule | +13.0c | [+0.5c, +27.3c] |
+  | Registered rule minus a model-free rule | +13.7c | [+0.1c, +29.8c] |
+
+  It passed its registered conditions, narrowly. The effect is at the edge of
+  detection and small in size at displayed depth, so it is a reason to test
+  prospectively, not proof of an edge
+  ([`docs/preregistration.md`](docs/preregistration.md), D-075, D-076).
 
 ![Reliability diagram from P2A: Kalshi market, NBM composite and climatology](docs/findings/figures/p2a_reliability.png)
 
@@ -208,20 +234,28 @@ baseline on the same rows; left of zero means the baseline was more accurate.
 markets. Any edge has to come from information or modelling the crowd does not
 use, and has to be shown prospectively on data the model never saw, against
 real bid and ask prices after fees. The samples are small and clustered (about
-20 effective weeks of snow history, 12 calendar weeks of ERCOT), which is why
-every interval above is clustered by week and the open tests are
-prospective:
+20 effective weeks of snow history, 12 calendar weeks of ERCOT in the November
+tests), which is why the open tests are prospective:
 
 | Prospective test | Sample | Scored |
 | - | - | - |
 | P4-paper: ERCOT nowcast on live books (also the market against ERCOT's forecast) | operating days 2026-11-18 to 2027-09-30 | once, on or after 2027-10-15 |
 | P4S-paper: snow nowcast on live storm-window books | windows 2026-11-18 to 2027-04-30 | once, on or after 2027-05-15 |
 | P5-, P6- and P7-paper: six more paper-only arms on the ERCOT books (registered alternatives to the primary arm, among them the model refitted and two later model versions, each chosen by pre-registered walk-forward rounds on days before the first Kalshi market) | operating days 2026-12-02 to 2027-09-30 | with P4-paper |
+| P8-paper: ERCOT nowcast v5 as a further paper arm | operating days from 2026-12-04 | with P4-paper |
+| P9-paper: C1's rule on live books | operating days 2026-12-20 to 2027-03-31 | once, on or after 2027-04-15 |
+| P10-paper: a round-9 ERCOT model and a variant | operating days from 2026-12-22 | checkpoint on or after 2027-04-15, final on or after 2027-10-15 |
 | PP: a paper study of ERCOT order books late in the operating day | logged books to early 2027 | once, on or after 2027-02-07 |
 
-The later model versions improved the walk-forward score by about 1.8% and then
-1.35% (D-062, D-064), small next to the market's lead in P4E, which is why they
-are tested as paper arms and not traded. No arm sends an order.
+Versions v3 and v4 improved the walk-forward score by about 1.8% and then 1.35%
+(D-062, D-064), small next to the market's lead in P4E. No paper arm sends an
+order.
+
+**Live pilot.** C1's rule is also run with real orders at small size, mainly to
+learn whether orders fill at the depth the paper record assumes. Its rules were
+frozen and hashed before any order: at most 20 contracts per order and per
+market, $100 at risk, a -$150 loss stop, ending 2027-03-31 (D-079, D-081). Its
+fills are never counted in the paper record.
 
 ## Quickstart
 
@@ -231,7 +265,7 @@ real API responses; everything else uses public endpoints and needs no account.
 ```bash
 git clone https://github.com/ru-u/pm-weather && cd pm-weather
 make setup                         # core + research stack + pre-commit
-make check                         # ruff, mypy, pytest (200 tests)
+make check                         # ruff, mypy, pytest (240 tests)
 
 uv run pmw discover                # every open market matching configs/series.yaml
 make log-test                      # three quick logger cycles into ./data
@@ -266,7 +300,7 @@ outcome `y`. It runs the naive baseline unless a strategy is named;
 | Plugin interface and backtest | `src/pmw/plugins.py`, `strategy.py`, `backtest/` | `Strategy` and `ProbabilityModel` protocols, entry-point discovery, naive taker baseline, fee-aware book walk. |
 | Time handling | `src/pmw/utils/timeutil.py` | Climate days on local standard time; ERCOT operating days in Central time with DST flags. |
 
-About 9,700 lines of source and 200 tests.
+About 10,900 lines of source and 240 tests.
 
 ## Standards
 
@@ -290,8 +324,8 @@ About 9,700 lines of source and 200 tests.
 | 1 | Live market logging | running since 2026-11-14 |
 | 2 | Do snow prices beat NBM guidance? | done: no, the market is more accurate |
 | 3 | Do ERCOT prices beat ERCOT's own forecast? | done: no, the market is more accurate |
-| 4 | Snowfall and load nowcasts against the market | models frozen; prospective tests running to 2027 |
-| 5 | Paper trading, then small live with hard limits | only on explicit approval |
+| 4 | Snowfall and load nowcasts against the market | ERCOT v5 passed a small retrospective test (C1); prospective tests running to 2027 |
+| 5 | Paper trading, then small live with hard limits | paper running; capped ERCOT pilot live, ends 2027-03-31 |
 
 ## What is public and what is not
 
