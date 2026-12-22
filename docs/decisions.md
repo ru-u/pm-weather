@@ -1003,3 +1003,18 @@ several independent bets. The alternatives were to lower the gate now, logged as
 a deviation before any sample market existed, or to widen the sample with other
 contract types. Nothing in `pmw.eval.p2as` changes. Approved by the owner in
 session ("A", 2026-12-22).
+
+**D-085. P4SM-paper and study M1 registered (2026-12-22, owner decision).**
+P4SM-paper is a private paper test of the frozen snow nowcast on Kalshi's city
+monthly snowfall markets for January to March 2027, on logged books. Its text was
+frozen at 19:10 UTC, before any window of its sample opened; the sha256 is in
+`docs/commitments.md` and the text stays private until it is scored, once, on or
+after 2027-04-15. It reuses the frozen model, the composite and the logger, so
+nothing new is deployed and no order is placed. Its open choices were settled by
+the owner before freezing. Study M1, registered in `docs/preregistration.md`,
+describes how this winter's snow markets form (listings, questions, book depth,
+trading hours, monthly ladders around storm-window listings, Polymarket) with no forecast or
+outcome joined to any price; it is reported once, on or after 2027-05-15, after
+the snow paper tests are scored. Approved by the owner in session ("yes i approve
+your picks", 2026-12-22).
+

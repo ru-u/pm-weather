@@ -463,6 +463,45 @@ opened (see Deviations). Storm-window snow markets with windows from 2026-11-18
 to 2027-04-30, on books logged every 5 minutes. Evaluated once, on or after
 2027-05-15; data-health counts only until then. Text sha256 `df42ae563b20bd7c22df3c4eeb66b10df85b87a7fd00c387ed6a556711c31f90`.
 
+### Experiment P4SM-paper: frozen snow nowcast on city monthly snow markets (prospective)
+
+Frozen 2026-12-22 19:10 UTC, before any window of its sample opened (D-085).
+Kalshi city monthly snowfall markets for January to March 2027, on books logged
+every 5 minutes. Evaluated once, on or after 2027-04-15; data-health counts only
+until then. Text sha256 `acf2dec6cea20842ee38ece3b14d9a48d29830dd3169051df68a15ec452b99c3`.
+
+### Study M1: how snow markets form, winter 2026-27 (descriptive, counts only)
+
+Registered 2026-12-22 (D-085), in public. A description of the markets, not a
+test: nothing is traded on it and it has no decision rule. No forecast and no
+outcome is joined to any price.
+
+- **Markets:** every snow market the logger records from 2026-11-14 to
+  2027-04-30, by contract type as classified in `scripts/snow_market_inventory.py`;
+  Polymarket and Polymarket US snow markets from their public price history,
+  pulled after the season.
+- **Listing:** for each event, when it was first listed, by whom (series), for which
+  city and strikes; for storm windows, hours from listing to the window's first
+  climate day; for monthly ladders, days from listing to the first of the month.
+  New series by the date first seen.
+- **Questions asked:** events and markets by contract type and month; strike
+  ladders by city and month.
+- **Book depth:** per market and day before close, the median and 10th and 90th
+  percentiles of the YES spread and of displayed contracts within 2 cents of each
+  best price.
+- **Trading:** contracts traded by hour of day (local standard time of the
+  market's station), and the share traded in the 2 hours after each NBM text cycle
+  with snow percentiles (01, 07, 13, 19Z) became available and after each intraday
+  CLI, against the same hours on other days.
+- **Storm-window listings and monthly ladders:** for each storm-window event, the
+  change in the same city's monthly ladder mid from 24 hours before the listing to
+  24 hours after. Prices only.
+- **Polymarket:** for each Kalshi snow event with a matching Polymarket event
+  (same city, period and strike), the difference in mid at matching hours.
+- **Reported once, on or after 2027-05-15,** after P4SM-paper, P4S-paper and P2A-S
+  are scored, so no price statistic of their samples is looked at before they
+  are. Data-health counts (markets and books present) may be checked at any time.
+
 ---
 
 ## Results
