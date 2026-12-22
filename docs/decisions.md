@@ -991,3 +991,15 @@ the registered arms read what they read before. Pilot 2 (D-081) and P9-paper
 amendment and the owner's written approval. Deployed 2026-12-22 00:01 UTC from
 private commit `31549a3`. Approved by the owner in session ("I approve",
 2026-12-21).
+
+**D-084. P2A-S gate kept as registered (2026-12-22, owner decision).** An
+inventory of every Kalshi snow market (`docs/findings/2026-12-22-snow-market-inventory.md`)
+shows 6 storm-window events in 3 ISO weeks in all of 2025-26, and none listed
+since KXSNOWCITIES-26NOV15 (outside the sample). At that rate P2A-S's gate (12
+events in at least 8 distinct ISO weeks) is not met in May 2027 and may take
+about three winters. The gate stays as registered and D-054's carry-over rule
+applies: the distinct-weeks rule is what stops one storm from counting as
+several independent bets. The alternatives were to lower the gate now, logged as
+a deviation before any sample market existed, or to widen the sample with other
+contract types. Nothing in `pmw.eval.p2as` changes. Approved by the owner in
+session ("A", 2026-12-22).
