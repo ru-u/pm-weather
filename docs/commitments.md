@@ -47,6 +47,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | P4SM-paper (a snow paper test on city monthly markets, D-085) | 2026-12-22 19:10 UTC, before any window of its sample opened (private commit `8807722`) | once, on or after 2027-04-15 | `acf2dec6cea20842ee38ece3b14d9a48d29830dd3169051df68a15ec452b99c3` |
 | L1 (a study of Kalshi's ERCOT order books around ERCOT's hourly forecast postings, D-087) | 2026-12-23 01:15 UTC, approved by the owner, before any price or quote was joined to a posting (private commit `1e81f39`) | once, after its implementation clarifications are hashed | `64b4e06bd7a5468f623bbec4cb10c6acda747ece79543e8602b4f52eb67bd368` |
 | L1 implementation clarifications | 2026-12-23, before any price or quote of the sample was loaded (private commit `da06c14`) | with L1 | `fcc46a9aa12e69a2264e2d85664159a7988d4221b46b66865eec37aeaf5b6aea` |
+| S1 (a study of the ERCOT nowcast's reliability on days after a miss, on its walk-forward predictions, D-089) | 2026-12-23 17:40 UTC, approved by the owner, before any prediction was joined to an outcome by the previous day's result (private commit `8e56cba`) | once, after its implementation clarifications are hashed | `98961ade450b88f5d5848ab318a5df1ad2fd311471346c878d49e90a4e059ba0` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
 

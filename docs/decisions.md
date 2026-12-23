@@ -1071,3 +1071,21 @@ postings was met. As registered for this outcome, no paper arm is added and no
 decision time changes; P9-paper, P10-paper and the pilot are unchanged. The text
 allows one repeat on later days, registered separately; none is planned now.
 Details private (D-053). No order is authorised by this entry.
+
+**D-089. Study S1 registered (2026-12-23, owner decision).** The owner asked
+whether the ERCOT rule's edge is smaller on the days after a loss, since a size
+rule should follow the edge. The priced record is too short to say (C1's rule
+traded on 32 days). S1 asks the question of the model instead, on the
+walk-forward predictions of the model selection rounds, operating days
+2024-01-01 to 2026-08-27, with no market price: are the model's confident calls
+right less often on the day after it got one wrong? The walk-forward is re-run
+by the round's own code to save its probabilities, and must reproduce the saved
+scores exactly before anything else is computed; no frozen fit is rewritten.
+Its text is private (D-053). Its sha256 is in `docs/commitments.md`, published
+before any prediction was joined to an outcome by the previous day's result. Its
+implementation clarifications are hashed in the same way before it runs. It is
+run once, and its result is recorded under Results in `docs/preregistration.md`.
+Its outcomes can lead only to a separately registered paper variant. No size,
+cap or rule of the paper arms or the pilot changes because of it. No order is
+authorised by this entry. Approved by the owner in session ("you have my
+approval", 2026-12-23).
