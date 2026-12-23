@@ -1060,3 +1060,14 @@ Kalshi opened the day's ERCOT market at 23:55 CT the evening before the operatin
 day and closed it 24 hours later (`open_time` and `close_time` in the logged
 market metadata). `CLAUDE.md` said 23:00 CT and is corrected; registered texts
 that say 23:00 CT are left as written.
+
+**D-088. L1 is CONDITIONAL (2026-12-23).** L1 (D-087) was run once on 2026-12-23,
+after its registration and its implementation clarifications were hashed and
+published. Its event table was built and hashed from the forecast postings with
+no price loaded (627 events on 37 operating days), and the run rebuilt the same
+table before it read a quote. Settlement replication was 703 of 703 and both
+leakage checks were 0. Neither registered condition for acting on ERCOT's
+postings was met. As registered for this outcome, no paper arm is added and no
+decision time changes; P9-paper, P10-paper and the pilot are unchanged. The text
+allows one repeat on later days, registered separately; none is planned now.
+Details private (D-053). No order is authorised by this entry.

@@ -544,6 +544,13 @@ outcome is joined to any price.
   beat a model-free rule by +13.7c [+0.1c, +29.8c]. The effect is at the edge of
   detection, and at displayed depth its size is small. Details private until the
   prospective paper test registered next is evaluated.
+- **L1, run 2026-12-23: CONDITIONAL.** A private study (D-087) of the quotes of
+  Kalshi's daily ERCOT peak markets around ERCOT's hourly forecast postings, on
+  logged books, operating days 2026-11-15 to 2026-12-21 (627 posting events on 37
+  days; 703 settled markets, all reproduced; leakage checks 0 / 0). Neither of
+  its registered conditions for acting on postings was met, so no new paper arm
+  follows (D-088). About half of the events had no usable two-sided book around
+  the money. Details private.
 
 ## Deviations
 
