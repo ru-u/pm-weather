@@ -152,7 +152,7 @@ one and plugs in through the `pmw.strategies` / `pmw.models` entry points.
   the NWS CLI report directly. "Above" is strictly greater. Trace is above 0.00
   but not above any positive strike. Missing data at the last expiration
   resolves every strike to No.
-- Replication status: 389 of 396 settled snow markets reproduce, 0 contradict;
+- Replication status: 397 of 404 settled snow markets reproduce, 0 contradict;
   the other 7 are the excluded `KXCHISNOWM-25DEC` event. Check with
   `uv run pmw settle-check all --brief` after any change to `settle/` or
   `weather/`. Daily snowfall comes from the CLI report (IEM); ACIS fills only
@@ -161,6 +161,10 @@ one and plugs in through the `pmw.strategies` / `pmw.models` entry points.
   (`pmw.utils.timeutil.climate_day_bounds_utc`). Some storm-window markets say
   "local calendar days in Eastern Time" instead: read each market's rules.
 - Stations come from the rules, never assumed. NYC is Central Park (KNYC).
+- Most 2026-27 monthly rules name no station; the TWC dashboard
+  (weather.com/kalshi) lists one per city (D-086). Frozen experiments read the
+  station set as of 2026-11-17 (`REGISTERED_STATIONS_AS_OF`); a new station gets
+  a `since` date.
 - ERCOT daily peak: highest value in the TOTAL column of the first complete
   "Actual System Load by Forecast Zone" report (NP6-346-CD) for the operating
   day. Hourly averages, not 5-minute readings. The event ticker's date is the

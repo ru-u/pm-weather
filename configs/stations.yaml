@@ -171,8 +171,8 @@ stations:
     lon: -71.4325
     tz: America/New_York
     std_utc_offset_hours: -5
-    series: []
-    verified: rules-2026-27 (KXSNOWCITIES-26NOV15 names KPVD)
+    series: [KXPVDSNOWM]
+    verified: rules-2026-27 (KXSNOWCITIES-26NOV15 names KPVD); KXPVDSNOWM by TWC dashboard 2026-12-22, see below
   KEWR:
     name: Newark Liberty
     icao: KEWR
@@ -183,9 +183,210 @@ stations:
     lon: -74.1745
     tz: America/New_York
     std_utc_offset_hours: -5
-    series: []
-    verified: rules-2026-27 (KXLOWTPERIOD names Newark; snow use unconfirmed)
+    series: [KXEWRSNOWM]
+    verified: rules-2026-27 (KXLOWTPERIOD names Newark); KXEWRSNOWM by TWC dashboard 2026-12-22, see below
 
-# Series with open markets but NO confirmed station yet (new this season, so no
-# settled rule text to read): KXDENSNOWM, KXMKESNOWM, KXMSPSNOWM, KXPITSNOWM,
-# KXTTNSNOWM. Confirm on the TWC dashboard before adding them here.
+# --- Added 2026-12-23, after P4SM-paper's freeze (D-086) ---------------------
+# City monthly series new this season. `since` keeps them out of every frozen
+# experiment's station set (REGISTERED_STATIONS_AS_OF in pmw.utils.config).
+# Monthly rules this season mostly name no station ("choose the city and station
+# specified in this market's rules"); weather.com/kalshi, the first source in
+# SNOWOVERTIME's hierarchy, lists one station per city here, with its ICAO and
+# CLI id (api/climate/primary, 72 stations, read 2026-12-22). Site metadata from
+# IEM's ASOS network files. Every station had a CLI report on all 121 days of
+# Dec 2025 to Mar 2026 (snowfall missing on at most 6 of them).
+  KCLT:
+    name: Charlotte Douglas
+    icao: KCLT
+    cli_id: KCLT
+    cli_product: CLICLT
+    wfo: GSP
+    lat: 35.2226
+    lon: -80.9543
+    tz: America/New_York
+    std_utc_offset_hours: -5
+    series: [KXCLTSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); open 2026-27 rules name no station
+    since: 2026-12-23
+  KDEN:
+    name: Denver International
+    icao: KDEN
+    cli_id: KDEN
+    cli_product: CLIDEN
+    wfo: BOU
+    lat: 39.8328
+    lon: -104.6575
+    tz: America/Denver
+    std_utc_offset_hours: -7
+    series: [KXDENSNOWM]
+    verified: rules-2025-26 (KXDENSNOWM-25DEC names CLIDEN); 2026-27 rules name no station; twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city)
+    since: 2026-12-23
+  KMKE:
+    name: Milwaukee Mitchell
+    icao: KMKE
+    cli_id: KMKE
+    cli_product: CLIMKE
+    wfo: MKX
+    lat: 42.9472
+    lon: -87.8967
+    tz: America/Chicago
+    std_utc_offset_hours: -6
+    series: [KXMKESNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); open 2026-27 rules name no station
+    since: 2026-12-23
+  KMSP:
+    name: Minneapolis-St Paul International
+    icao: KMSP
+    cli_id: KMSP
+    cli_product: CLIMSP
+    wfo: MPX
+    lat: 44.8854
+    lon: -93.2313
+    tz: America/Chicago
+    std_utc_offset_hours: -6
+    series: [KXMSPSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); open 2026-27 rules name no station
+    since: 2026-12-23
+  KPIT:
+    name: Pittsburgh International
+    icao: KPIT
+    cli_id: KPIT
+    cli_product: CLIPIT
+    wfo: PBZ
+    lat: 40.4915
+    lon: -80.2329
+    tz: America/New_York
+    std_utc_offset_hours: -5
+    series: [KXPITSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); open 2026-27 rules name no station
+    since: 2026-12-23
+  KTTN:
+    name: Trenton-Mercer
+    icao: KTTN
+    cli_id: KTTN
+    cli_product: CLITTN
+    wfo: PHI
+    lat: 40.2768
+    lon: -74.8159
+    tz: America/New_York
+    std_utc_offset_hours: -5
+    series: [KXTTNSNOWM]
+    verified: rules-2026-27 (KXTTNSNOWM-26DEC names KTTN and CLITTN)
+    since: 2026-12-23
+  KBWI:
+    name: Baltimore, BWI Marshall
+    icao: KBWI
+    cli_id: KBWI
+    cli_product: CLIBWI
+    wfo: LWX
+    lat: 39.1733
+    lon: -76.6841
+    tz: America/New_York
+    std_utc_offset_hours: -5
+    series: [KXBWISNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KCLE:
+    name: Cleveland Hopkins
+    icao: KCLE
+    cli_id: KCLE
+    cli_product: CLICLE
+    wfo: CLE
+    lat: 41.4056
+    lon: -81.8519
+    tz: America/New_York
+    std_utc_offset_hours: -5
+    series: [KXCLESNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KCMH:
+    name: Columbus, John Glenn
+    icao: KCMH
+    cli_id: KCMH
+    cli_product: CLICMH
+    wfo: ILN
+    lat: 39.9914
+    lon: -82.8808
+    tz: America/New_York
+    std_utc_offset_hours: -5
+    series: [KXCMHSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KDSM:
+    name: Des Moines International
+    icao: KDSM
+    cli_id: KDSM
+    cli_product: CLIDSM
+    wfo: DMX
+    lat: 41.534
+    lon: -93.6531
+    tz: America/Chicago
+    std_utc_offset_hours: -6
+    series: [KXDSMSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KIND:
+    name: Indianapolis International
+    icao: KIND
+    cli_id: KIND
+    cli_product: CLIIND
+    wfo: IND
+    lat: 39.7084
+    lon: -86.3048
+    tz: America/Indiana/Indianapolis
+    std_utc_offset_hours: -5
+    series: [KXINDSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KMSN:
+    name: Madison, Dane County Regional
+    icao: KMSN
+    cli_id: KMSN
+    cli_product: CLIMSN
+    wfo: MKX
+    lat: 43.1406
+    lon: -89.3453
+    tz: America/Chicago
+    std_utc_offset_hours: -6
+    series: [KXMSNSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KPWM:
+    name: Portland ME, Jetport
+    icao: KPWM
+    cli_id: KPWM
+    cli_product: CLIPWM
+    wfo: GYX
+    lat: 43.6424
+    lon: -70.3044
+    tz: America/New_York
+    std_utc_offset_hours: -5
+    series: [KXPWMSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KSGF:
+    name: Springfield MO, Springfield-Branson
+    icao: KSGF
+    cli_id: KSGF
+    cli_product: CLISGF
+    wfo: SGF
+    lat: 37.2397
+    lon: -93.3897
+    tz: America/Chicago
+    std_utc_offset_hours: -6
+    series: [KXSGFSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23
+  KSTL:
+    name: St. Louis Lambert
+    icao: KSTL
+    cli_id: KSTL
+    cli_product: CLISTL
+    wfo: LSX
+    lat: 38.7524
+    lon: -90.3734
+    tz: America/Chicago
+    std_utc_offset_hours: -6
+    series: [KXSTLSNOWM]
+    verified: twc-dashboard-2026-12-22 (the only station weather.com/kalshi lists for the city); series has no markets yet, check its rule text when it lists
+    since: 2026-12-23

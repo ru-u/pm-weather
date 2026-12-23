@@ -654,13 +654,13 @@ def obs_build(
     from pathlib import Path
 
     from pmw.features.obs_table import build_observed
-    from pmw.utils.config import load_stations_config
+    from pmw.utils.config import REGISTERED_STATIONS_AS_OF, load_stations_config
 
     _setup_logging()
     stations = ["KNYC", "KBOS", "KDCA", "KPHL", "KORD", "KDTW", "KSEA", "KSLC", "KDFW",
                 "KAUS", "KHOU", "KEWR", "KPVD"]  # fmt: skip
     if all_stations:
-        stations = sorted(load_stations_config().stations)
+        stations = sorted(load_stations_config(as_of=REGISTERED_STATIONS_AS_OF).stations)
     stats = build_observed(stations, list(range(first_year, last_year + 1)), Path(climo), Path(out))
     typer.echo(f"wrote {out}: {stats}")
 
@@ -692,10 +692,11 @@ def p2b_cmd(
     from pathlib import Path
 
     from pmw.eval import p2b
-    from pmw.utils.config import load_stations_config
+    from pmw.utils.config import REGISTERED_STATIONS_AS_OF, load_stations_config
 
     _setup_logging()
-    stations = {k: v.std_utc_offset_hours for k, v in load_stations_config().stations.items()}
+    cfg = load_stations_config(as_of=REGISTERED_STATIONS_AS_OF)
+    stations = {k: v.std_utc_offset_hours for k, v in cfg.stations.items()}
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     cases = p2b.run(stations, (*p2b.DEV_SEASONS, p2b.TEST_SEASON))
@@ -830,10 +831,10 @@ def p2a_forecasts(
     from pathlib import Path
 
     from pmw.eval.p2a import build_forecasts, leakage_violations, load_sample
-    from pmw.utils.config import load_stations_config
+    from pmw.utils.config import REGISTERED_STATIONS_AS_OF, load_stations_config
 
     _setup_logging()
-    events = load_sample(Path(markets), load_stations_config())
+    events = load_sample(Path(markets), load_stations_config(as_of=REGISTERED_STATIONS_AS_OF))
     nbs = None if no_nbs else Path("data/interim/nbm/nbs_s06.parquet")
     stats = build_forecasts(
         events,
@@ -872,10 +873,10 @@ def p2a_score(
         window_ends,
         write_outputs,
     )
-    from pmw.utils.config import load_stations_config
+    from pmw.utils.config import REGISTERED_STATIONS_AS_OF, load_stations_config
 
     _setup_logging()
-    events = load_sample(Path(markets), load_stations_config())
+    events = load_sample(Path(markets), load_stations_config(as_of=REGISTERED_STATIONS_AS_OF))
     f = pd.read_parquet(forecasts)
     q = load_quotes(Path(markets).parent, set(f["ticker"]))
     r = score_all(f, q, load_outcomes(Path(markets)), window_ends(Path(markets), events))
@@ -900,10 +901,12 @@ def _p2as_sample(meta_glob: str, dev: bool = False):  # type: ignore[no-untyped-
     import duckdb
 
     from pmw.eval import p2as
-    from pmw.utils.config import load_stations_config
+    from pmw.utils.config import REGISTERED_STATIONS_AS_OF, load_stations_config
 
     meta = duckdb.execute(f"select * from read_parquet('{meta_glob}')").df()
-    return p2as.sample_from_meta(meta, load_stations_config(), dev=dev)
+    return p2as.sample_from_meta(
+        meta, load_stations_config(as_of=REGISTERED_STATIONS_AS_OF), dev=dev
+    )
 
 
 def _live_rows(glob: str, tickers: set[str]):  # type: ignore[no-untyped-def]
@@ -981,19 +984,24 @@ def p2as_score(
     from pmw.eval import p2as
     from pmw.markets.kalshi import KalshiPublic
     from pmw.settle.snow import check_series
-    from pmw.utils.config import load_logger_config, load_stations_config
+    from pmw.utils.config import (
+        REGISTERED_STATIONS_AS_OF,
+        load_logger_config,
+        load_stations_config,
+    )
     from pmw.weather.acis import Acis
     from pmw.weather.iem_cli import IemCli
 
     _setup_logging()
     events, excluded = _p2as_sample(meta_glob, dev)
     tickers = {m.ticker for e in events for m in e.markets}
+    registered = load_stations_config(as_of=REGISTERED_STATIONS_AS_OF)
     checks = []
     client = KalshiPublic(load_logger_config().kalshi.base_url, min_request_interval_s=0.5)
     try:
         for series in sorted({e.series for e in events}):
             ms = [m for m in client.settled_markets(series) if m["ticker"] in tickers]
-            checks += check_series(client, IemCli(), series, load_stations_config(),
+            checks += check_series(client, IemCli(), series, registered,
                                    acis=Acis(), markets=ms)  # fmt: skip
     finally:
         client.close()

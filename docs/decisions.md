@@ -1018,3 +1018,26 @@ outcome joined to any price; it is reported once, on or after 2027-05-15, after
 the snow paper tests are scored. Approved by the owner in session ("yes i approve
 your picks", 2026-12-22).
 
+**D-086. Stations for the new city monthly series; frozen samples keep their 14
+stations (2026-12-23).** Kalshi lists 17 city monthly snow series this season with
+no configured station (11 first seen on 2026-12-22, with no markets yet, and
+KXCLTSNOWM, KXDENSNOWM, KXMKESNOWM, KXMSPSNOWM, KXPITSNOWM and KXTTNSNOWM, open for
+December). Only Trenton's rules name a station (KTTN, CLITTN); Denver's 2025-26
+rules named CLIDEN; the others say "choose the city and station specified in this
+market's rules" and specify none. The Weather Company's dashboard, first in
+SNOWOVERTIME's source hierarchy, lists exactly one station per city for all of
+them (`weather.com/kalshi/api/climate/primary`, read 2026-12-22), and each ICAO
+matches the series ticker. Those stations are added to `configs/stations.yaml`
+with `since: 2026-12-23` and the source of each mapping in `verified`; KPVD and
+KEWR gain their monthly series. Each had a CLI report on every day of Dec 2025 to
+Mar 2026. The rule text of the 11 unlisted series is checked when they list.
+
+Adding stations would otherwise widen any sample defined as "configured stations".
+P2A, P2B, P2A-S and P4S-paper were registered against the 14 stations configured
+since 2026-11-15, so their commands now read
+`load_stations_config(as_of=REGISTERED_STATIONS_AS_OF)` (2026-11-17); P2A-S
+clarification 9 says so. No sample changes: no storm-window market has listed
+since 2026-11-15. Settlement replication after the change: 397 of 404 settled snow
+markets reproduce, 0 contradict; the other 7 are the excluded KXCHISNOWM-25DEC
+event.
+

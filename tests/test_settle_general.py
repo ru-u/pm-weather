@@ -219,3 +219,31 @@ def test_days_not_yet_ended_are_missing_even_with_a_value():
         now=datetime(2026, 1, 26, 3, tzinfo=UTC),
     )  # fmt: skip
     assert early[0].total.n_missing >= 1
+
+
+def test_new_monthly_cities_station_from_rules_or_series_default():
+    # Real 2026-27 monthly markets: Trenton's rules name CLITTN; Pittsburgh's name
+    # no station, so the series default (from the TWC dashboard, D-086) applies.
+    ttn, pit = load_fixture("kalshi_markets_monthly_new_cities_26DEC.json")["markets"]
+    assert "CLITTN" in ttn["rules_secondary"]
+    assert find_station(ttn, "KXTTNSNOWM", STATIONS).cli_id == "KTTN"
+    assert "(K" not in pit["rules_secondary"] and "CLI" not in pit["rules_secondary"]
+    assert find_station(pit, "KXPITSNOWM", STATIONS).cli_id == "KPIT"
+    assert parse_strike(pit) == ("greater", D(8), None)
+
+
+def test_frozen_experiments_see_only_the_registered_stations():
+    # P2A, P2B, P2A-S and P4S-paper were registered against these 14 (D-086).
+    from pmw.utils.config import REGISTERED_STATIONS_AS_OF
+
+    registered = load_stations_config(as_of=REGISTERED_STATIONS_AS_OF)
+    assert sorted(registered.stations) == [
+        "KAUS", "KBOS", "KDCA", "KDFW", "KDTW", "KEWR", "KHOU", "KMDW", "KNYC",
+        "KORD", "KPHL", "KPVD", "KSEA", "KSLC",
+    ]  # fmt: skip
+    added = set(STATIONS.stations) - set(registered.stations)
+    assert added and all(STATIONS.stations[k].since > REGISTERED_STATIONS_AS_OF for k in added)
+    # A storm window naming a later station is outside the frozen set.
+    pit_storm = {"rules_primary": "snowfall recorded in Pittsburgh (KPIT) from Jan 3 to 5, 2027"}
+    assert find_station(pit_storm, "KXSNOWSTORM", STATIONS).cli_id == "KPIT"
+    assert find_station(pit_storm, "KXSNOWSTORM", registered) is None

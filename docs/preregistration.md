@@ -152,6 +152,11 @@ These fix what the paragraph above leaves open; they are not deviations.
 8. **Inputs** are rebuilt from the archives after the season
    (`make live-snow-inputs`), and P2A's leakage check must pass. Blocks, seed,
    resamples, taus and the decision rule are P2A's.
+9. **Configured stations (added 2026-12-23, before any sample market opened).**
+   "Configured" in point 1 means the 14 stations in `configs/stations.yaml` when
+   this text was written (unchanged since 2026-11-15). Stations added later carry
+   a `since` date and are outside the sample; the code reads
+   `load_stations_config(as_of=REGISTERED_STATIONS_AS_OF)` (D-086).
 
 ### Implementation clarifications (2026-11-15, before any scoring)
 

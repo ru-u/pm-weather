@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+from datetime import date
 from pathlib import Path
 from typing import Any, Literal
 
@@ -136,10 +137,22 @@ class Station(BaseModel):
     std_utc_offset_hours: float
     series: list[str] = Field(default_factory=list)
     verified: str = ""  # how the station mapping was confirmed
+    since: date | None = None  # UTC date it was added; None = configured since 2026-11-15
+
+
+# The station set P2A, P2B, P2A-S and P4S-paper were registered against (D-086).
+# Their samples read `load_stations_config(as_of=REGISTERED_STATIONS_AS_OF)`, so a
+# station added later never enters them.
+REGISTERED_STATIONS_AS_OF = date(2026, 11, 17)
 
 
 class StationsConfig(BaseModel):
     stations: dict[str, Station]
+
+    def as_of(self, day: date) -> StationsConfig:
+        """Only the stations configured on `day` (added on or before it)."""
+        kept = {k: v for k, v in self.stations.items() if v.since is None or v.since <= day}
+        return StationsConfig(stations=kept)
 
     def for_series(self, series_ticker: str) -> Station | None:
         for st in self.stations.values():
@@ -156,8 +169,9 @@ def load_logger_config() -> LoggerConfig:
     return LoggerConfig.model_validate(_load("logger.yaml"))
 
 
-def load_stations_config() -> StationsConfig:
-    return StationsConfig.model_validate(_load("stations.yaml"))
+def load_stations_config(as_of: date | None = None) -> StationsConfig:
+    cfg = StationsConfig.model_validate(_load("stations.yaml"))
+    return cfg if as_of is None else cfg.as_of(as_of)
 
 
 # ---------- ercot_stations.yaml ----------
