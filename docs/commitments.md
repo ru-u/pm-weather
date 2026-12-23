@@ -45,6 +45,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | P10-paper (a round-9 model and a variant as prospective paper arms, D-083) | 2026-12-22 00:01 UTC, before its first operating day (2026-12-22) began (private commit `31549a3`) | checkpoint on or after 2027-04-15, final on or after 2027-10-15 | `d2236e3d59dcc1f52433f537e4c003e203699f754ec002d4c309a28513b349c7` |
 | PP (a paper study of ERCOT order books late in the operating day) | 2026-12-01, before any book later than the paper trader's decision times was joined to an outcome | once, on or after 2027-02-07 | `8e7983d4038237c751d51438fa67c0ab608bf13c0ca6aff0151c400a6aca52db` |
 | P4SM-paper (a snow paper test on city monthly markets, D-085) | 2026-12-22 19:10 UTC, before any window of its sample opened (private commit `8807722`) | once, on or after 2027-04-15 | `acf2dec6cea20842ee38ece3b14d9a48d29830dd3169051df68a15ec452b99c3` |
+| L1 (a study of Kalshi's ERCOT order books around ERCOT's hourly forecast postings, D-087) | 2026-12-23 01:15 UTC, approved by the owner, before any price or quote was joined to a posting (private commit `1e81f39`) | once, after its implementation clarifications are hashed | `64b4e06bd7a5468f623bbec4cb10c6acda747ece79543e8602b4f52eb67bd368` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
 

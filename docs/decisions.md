@@ -1041,3 +1041,22 @@ since 2026-11-15. Settlement replication after the change: 397 of 404 settled sn
 markets reproduce, 0 contradict; the other 7 are the excluded KXCHISNOWM-25DEC
 event.
 
+**D-087. Study L1 registered (2026-12-23, owner decision).** The logger has
+recorded the order books of Kalshi's daily ERCOT peak markets about once a minute
+since 2026-11-14, and every hourly ERCOT load forecast posting (NP3-565-CD) has
+been saved since 2026-11-15. L1 is a study on those records, operating days
+2026-11-15 to 2026-12-21: how the market's quotes behave around ERCOT's forecast
+postings. Its text is private (D-053). Its sha256 is in `docs/commitments.md`,
+published before any price or quote was joined to a posting. Its implementation
+clarifications (code and a dry run with no price loaded) are hashed in the same
+way before it runs. It is run once, and its result is recorded under Results in
+`docs/preregistration.md`. Its outcomes can lead only to a separately registered
+paper arm. The paper arms, their decision times and the pilot are unchanged. No
+order is authorised by this entry. Approved by the owner in session ("you have
+my approval", 2026-12-23).
+
+One fact found while designing it: in all 39 events logged since 2026-11-14,
+Kalshi opened the day's ERCOT market at 23:55 CT the evening before the operating
+day and closed it 24 hours later (`open_time` and `close_time` in the logged
+market metadata). `CLAUDE.md` said 23:00 CT and is corrected; registered texts
+that say 23:00 CT are left as written.

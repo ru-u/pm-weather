@@ -190,8 +190,9 @@ one and plugs in through the `pmw.strategies` / `pmw.models` entry points.
   previous SLOT posting (`ercot_peak.SLOT_HOURS`, D-066/D-067), so extra postings
   on file do not change any feature. Keep it that way: any new feature built
   from postings must say which postings it uses.
-- Kalshi daily ERCOT markets open 23:00 CT the evening before the operating day
-  and close 23:55 CT on it; Kalshi settles 7 to 12.5 hours after close.
+- Kalshi daily ERCOT markets open 23:55 CT the evening before the operating day
+  and close 23:55 CT on it (all 39 events logged to 2026-12-22, D-087; older
+  texts say 23:00 CT); Kalshi settles 7 to 12.5 hours after close.
 
 **NBM**
 - Station text bulletins are archived per cycle on AWS; `pmw nbm-pull` and
