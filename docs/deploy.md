@@ -304,3 +304,21 @@ Do not use it for ERCOT calls.
 
 Pull the archive to the laptop with `make pull-data PREFIX=raw/ercot`, then
 `uv run pmw ercot-build` and `uv run pmw ercot-settle-check`.
+
+## `paper-evening` cron service (D-090)
+
+A paper-only arm deployed from the private repo, from the same image as
+`paper-ercot` with a different start command. It holds the five `PMW_S3_*`
+bucket references and nothing else: no Kalshi key, no ERCOT credentials. It reads
+ERCOT's public dashboard and Kalshi's public books, copies the evening
+`ercot-live` snapshots it needs from the bucket, and writes its records under
+`paper/evening/` in the bucket. Restart policy NEVER, region us-east.
+
+**Cost estimate (before deploying, 2026-12-24).** A run from an empty folder
+against the bucket, in an environment built the way the image is, took 62 s
+(60 s of it a fixed wait) and peaked at 283 MB; it copied 745 snapshot files
+(6.9 MB) and wrote about 15 KB. With a handful of runs each evening, a month is
+about 1 GB-hour of memory and a few minutes of CPU (under $0.03), bucket
+reads of about 1.5 GB inside Railway, and under 5 MB of new storage. **Total
+under $0.05 a month.** Check with `railway usage projects` after a week.
+

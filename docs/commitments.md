@@ -50,6 +50,7 @@ here, and this file's commit must predate the experiment's evaluation date.
 | S1 (a study of the ERCOT nowcast's reliability on days after a miss, on its walk-forward predictions, D-089) | 2026-12-23 17:40 UTC, approved by the owner, before any prediction was joined to an outcome by the previous day's result (private commit `8e56cba`) | once, after its implementation clarifications are hashed | `98961ade450b88f5d5848ab318a5df1ad2fd311471346c878d49e90a4e059ba0` |
 | P11-paper (a prospective paper arm on the ERCOT daily-peak books at times later in the operating day than the registered decision times, D-090) | 2026-12-24 18:46 UTC, approved by the owner, before its service was built and before its first operating day (2026-12-29) began (private commit `57ff589`) | once, on or after 2027-04-15 | `69fbfaddee00c5335c349879a85313a65550c66206c932d9534bf4a941207996` |
 | PP deviation note (prices inside PP's sample that were looked at before its evaluation, D-090) | 2026-12-24, with P11-paper's registration (private commit `462bd50`) | with PP, on or after 2027-02-07 | `1de68d36c48b3515bc6d460d92321dac88e6d8c55469aab90ce5eae99ead17d7` |
+| P11-paper implementation clarifications | 2026-12-24 19:06 UTC, after the service was built and tested, before its first deployment and before its first operating day (private commit `9af8452`) | with P11-paper | `d32b69f3a6c4ec54e6e9a487695bea438bc6abeb591a64f4d16761a6c739c07c` |
 
 ## Decision entries (full text of `docs/decisions.md` entries)
 
