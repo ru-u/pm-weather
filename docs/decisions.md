@@ -1089,3 +1089,25 @@ Its outcomes can lead only to a separately registered paper variant. No size,
 cap or rule of the paper arms or the pilot changes because of it. No order is
 authorised by this entry. Approved by the owner in session ("you have my
 approval", 2026-12-23).
+
+**D-090. Paper arm P11-paper registered; a deviation logged for study PP
+(2026-12-24, owner decision).** The registered decision times of the ERCOT paper
+arms end in the afternoon of the operating day, and the market stays open until
+23:55 CT. P11-paper is a prospective paper arm that recomputes its odds for the
+daily peak at fixed times later in the operating day and trades them on paper,
+buys and sells, against books it fetches itself, with Kalshi's taker fee on
+every fill. Its sample is operating days 2026-12-29 to 2027-03-31, scored once
+on or after 2027-04-15. Its text is private (D-053). Its sha256 is in
+`docs/commitments.md`, published before its service was built and before its
+first operating day. It runs as its own cron service, `paper-evening`, with
+bucket credentials only: it holds no Kalshi key and sends no order, and the
+`paper-ercot` service is not redeployed for it. The owner chose that its running
+record may be looked at during the sample, as with P9-paper; its rules and code
+stay frozen. Its nights to 2027-01-31 are also in the sample of study PP, which
+is scored once on or after 2027-02-07, and prices inside PP's sample had already
+been looked at in other work on 2026-12-21 to 2026-12-23. A private deviation
+note, hashed in `docs/commitments.md`, lists what was and will be looked at. PP's
+text, rule and code are unchanged; it is scored as registered, with the check
+the note names. P4-paper to P10-paper and the pilot are unchanged. No order is
+authorised by this entry. Approved by the owner in session ("Yea i think B is
+best and yea I agree with the drafts", 2026-12-24).

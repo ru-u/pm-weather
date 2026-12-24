@@ -554,6 +554,14 @@ outcome is joined to any price.
 
 ## Deviations
 
+- **PP, 2026-12-24, before its evaluation: prices inside its sample were looked
+  at** (D-090). Other work on 2026-12-21 to 2026-12-23 looked at ERCOT quotes
+  late in the operating day on days of PP's sample, and the paper arm P11-paper
+  records such books every night from 2026-12-29 with its record open to the
+  owner. PP's text, rule and code are unchanged and it is scored as registered.
+  The private note (hashed in `docs/commitments.md`) lists each look and names
+  the check reported with the result. Reason: owner decisions on other work, not
+  PP's results, which have not been computed.
 - **P4-paper, 2026-11-17, before its first sample day: interim results become
   visible** (D-055). Live paper trading of the same frozen model and rule starts
   with the sample, so P4-paper's paper P&L is seen as it accrues, against the
