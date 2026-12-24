@@ -1111,3 +1111,19 @@ text, rule and code are unchanged; it is scored as registered, with the check
 the note names. P4-paper to P10-paper and the pilot are unchanged. No order is
 authorised by this entry. Approved by the owner in session ("Yea i think B is
 best and yea I agree with the drafts", 2026-12-24).
+
+**D-091. `paper-evening` built and deployed (2026-12-24).** The service for
+P11-paper (D-090) was built in the private repo after the registration and
+deployed to Railway on 2026-12-24 at about 19:10 UTC, as a cron service in
+project `pm-weather` (US East). It holds the five bucket references and no other
+variable: no Kalshi key, no ERCOT credentials. It reads ERCOT's public dashboard
+and Kalshi's public books and writes its records under `paper/evening/` in the
+bucket. Its implementation clarifications were hashed in `docs/commitments.md`
+before the deployment (private commit `9af8452`). Checks before deploying: the
+private `make check` (245 passed), the service's probabilities equal to the
+registered reference on saved snapshots of three evenings (324 values, no
+difference), and one full run against the bucket in an environment built the
+way the image is. Cost estimate in `docs/deploy.md`: under $0.05 a month. Runs
+on operating days before 2026-12-29 are plumbing checks and are never scored;
+from 2026-12-29 the service's code does not change. `paper-ercot` was not
+redeployed and the pilot is unchanged. No order is authorised by this entry.
