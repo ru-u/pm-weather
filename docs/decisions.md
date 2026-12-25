@@ -1127,3 +1127,12 @@ way the image is. Cost estimate in `docs/deploy.md`: under $0.05 a month. Runs
 on operating days before 2026-12-29 are plumbing checks and are never scored;
 from 2026-12-29 the service's code does not change. `paper-ercot` was not
 redeployed and the pilot is unchanged. No order is authorised by this entry.
+
+**D-092. Live approved: one cash transfer between the account's own Kalshi sub-exchanges (2026-12-24, owner decision).**
+All cash in the sports sub-exchange (exchange index 3) moves to the default one
+(index 0), where the ERCOT and snow markets trade. It is a single transfer inside
+the owner's own account, not a deposit, withdrawal or order. It replaces the
+"no money is moved for step 1" line of D-079. Every rule and cap of pilot 2
+(D-081) is unchanged, and no order is authorised by this entry. Written into this
+file by Claude Code on the owner's explicit instruction in session ("you can move
+all the money over", 2026-12-24).
